@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import * as React from "react";
 import { useState } from "react";
 
@@ -11,6 +11,18 @@ import { useSEO } from "../lib/seo";
 
 export default function Partner() {
   useSEO("/partner");
+  const { hash: locationHash } = useLocation();
+  const [hash, setHash] = useState("");
+  React.useEffect(() => setHash(locationHash), [locationHash]);
+  const enquiry = hash === "#volunteer"
+    ? { id: "volunteer", title: "Enquire about volunteering", subject: "Volunteering with ESGGEI", hint: "Tell us about your skills, where you’re based and when you’re available." }
+    : hash === "#partnership"
+      ? { id: "partnership", title: "Discuss a partnership", subject: "Partnering with ESGGEI", hint: "Tell us about your organisation, the programme you’re interested in and how you’d like to help." }
+      : undefined;
+
+  React.useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({behavior: "smooth"});
+  }, [hash]);
   const [formStatus, setFormStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -102,6 +114,8 @@ export default function Partner() {
             </div>
           </div>
           <div className="contact-form min-w-0">
+            <span id="partnership" aria-hidden="true" />
+            <span id="volunteer" aria-hidden="true" />
             {formStatus === "success" ? (
               <div
                 role="status"
@@ -133,7 +147,8 @@ export default function Partner() {
                 className="card grid min-w-0 gap-5"
                 aria-label="Enquiry form"
               >
-                <h2 className="card-title">Send an enquiry</h2>
+                <h2 className="card-title">{enquiry?.title ?? "Send an enquiry"}</h2>
+                {enquiry && <p>{enquiry.hint}</p>}
                 <p className="text-sm text-muted">
                   All fields are required except your telephone number. Please
                   avoid sensitive personal information. FormSubmit processes
@@ -186,7 +201,7 @@ export default function Partner() {
                   </div>
                   <div className="form-field">
                     <label htmlFor="subject">Subject</label>
-                    <input id="subject" name="subject" required />
+                    <input key={enquiry?.id} id="subject" name="subject" defaultValue={enquiry?.subject} required />
                   </div>
                 </div>
                 <div className="form-field">
@@ -239,7 +254,7 @@ export default function Partner() {
           </div>
         </div>
       </section>
-      <section className="section support-section">
+      <section id="support" className="section support-section">
         <div className="site-container grid gap-8 md:grid-cols-2 md:gap-12">
           <div>
             <SectionHeading title="Support our work">

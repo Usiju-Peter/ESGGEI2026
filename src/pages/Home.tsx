@@ -1,4 +1,4 @@
-
+import { Eye, Handshake, HandHeart, Users } from "lucide-react";
 import Emblem from "../components/Emblem";
 import { Link } from "react-router-dom";
 
@@ -32,14 +32,14 @@ export default function Home() {
     <div className="premium-home">
       <section className="p-hero p-wrap">
         <div className="p-hero-copy">
+          <p className="p-kicker">EarthSprings Global Grace Empowerment Initiative</p>
           <h1>
             Empowering lives.
             <br />
             <span>Restoring hope.</span>
           </h1>
           <p className="p-lead">
-            Practical support. Shared possibilities. A future shaped with
-            communities.
+            We work with communities in Nigeria to help children return to school, support women and young farmers, and protect girls’ rights.
           </p>
           <div className="p-actions">
             <Action to="/projects">Explore Our Work</Action>
@@ -50,9 +50,9 @@ export default function Home() {
         </div>
         <Emblem />
       </section>
-      <section className="p-section p-wrap p-about" data-reveal>
+      <section className="p-section p-wrap p-about">
         <p className="p-kicker">Who we are</p>
-        <div>
+        <div data-reveal>
           <h2>
             Progress begins
             <br />
@@ -72,7 +72,7 @@ export default function Home() {
             Meet EarthSprings
           </Link>
         </div>
-        <figure>
+        <figure data-reveal>
           <img src="/images/editorial/field.webp" loading="lazy" alt="A farmer working in a rice paddy" width="1280" height="1920" />
           <img src="/images/editorial/study.webp" loading="lazy" alt="Two people studying together at a laptop" width="1280" height="853" />
         </figure>
@@ -97,16 +97,32 @@ export default function Home() {
               return (
                 <Link className="p-programme" key={p.id} to={p.href} aria-label={`Explore ${p.title}`} data-reveal>
 
-                  <img className="programme-art" src={`/images/editorial/${["learning","harvest","student"][i]}.webp`} alt="" width="480" height="280" />
+                  <span className="programme-frame"><img loading="lazy" className="programme-art" src={`/images/editorial/${["learning","harvest","student"][i]}.webp`} alt="" width="480" height="280" /></span>
                   <div>
+                    <div className="programme-meta" aria-hidden="true">
+                      <p.icon size={20} /> <span>0{i+1}</span>
+                    </div>
                     <h3>{p.title}</h3>
                     <p>{p.shortDescription}</p>
                   </div>
-                  <span className="programme-more">Explore programme</span>
+                  <span className="programme-more">Explore programme <Eye size={16} aria-hidden="true" /></span>
                 </Link>
               );
             })}
           </div>
+        </div>
+      </section>
+      <section className="volunteer-band">
+        <div className="p-wrap">
+          <div data-reveal>
+            <p className="p-kicker">Volunteer with EarthSprings</p>
+            <h2>What could you <em>share?</em></h2>
+            <p>Maybe you can help a child practise reading, share growing techniques with young farmers or lend a hand at an outreach event. Tell us what you enjoy doing and when you’re available.</p>
+            <Action to="/partner#volunteer">Get involved</Action>
+          </div>
+          <figure data-reveal>
+            <img src="/images/editorial/plant.webp" width="1280" height="853" loading="lazy" alt="Hands planting a seedling in the soil" />
+          </figure>
         </div>
       </section>
       <section className="p-section p-wrap p-story" data-reveal>
@@ -209,30 +225,36 @@ export default function Home() {
             <em>Build possibility.</em>
           </h2>
           <p>
-            Your time, expertise or support can be part of the conversation.
+            Practical support. Shared possibilities. A future shaped with communities.
           </p>
           <div className="p-involve-links">
             {[
               [
                 "Discuss a partnership",
                 "Funding, expertise or in-kind support.",
+                "/partner#partnership",
               ],
               [
                 "Enquire about volunteering",
                 "Share your skills, location and availability.",
+                "/partner#volunteer",
               ],
               [
                 "Support our work",
-                "Talk with the team about practical support.",
+                "Help provide seeds, learning kits and community outreach.",
+                "/partner#support",
               ],
-            ].map(([title, text]) => (
-              <Link key={title} to="/partner">
+            ].map(([title, text, destination], i) => {
+              const Icon = [Handshake, Users, HandHeart][i];
+              return (
+              <Link key={title} to={destination}>
+                <span className="service-meta" aria-hidden="true"><Icon /><span>0{i+1}</span></span>
                 <span>
                   <strong>{title}</strong>
                   <small>{text}</small>
                 </span>
               </Link>
-            ))}
+            );})}
           </div>
         </div>
       </section>

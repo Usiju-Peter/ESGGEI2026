@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { motionEnabled } from "./MotionSwitch";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
@@ -16,9 +15,8 @@ export default function SiteMotion() {
     let scroll: Lenis | undefined;
     function configure() {
       scroll?.destroy();
-      if (!motionEnabled()) document.getAnimations().filter(a => a instanceof Animation && a.id === "esggei-entry").forEach(a => a.cancel());
       scroll = undefined;
-      if (desktop.matches && motionEnabled()) {
+      if (desktop.matches) {
         scroll = new Lenis({
           autoRaf: true, lerp: .112, wheelMultiplier: 1.04,
           smoothWheel: true, syncTouch: false, anchors: false,
@@ -29,7 +27,6 @@ export default function SiteMotion() {
     }
     configure();
     desktop.addEventListener("change", configure);
-    window.addEventListener("motionchange", configure);
 
     const seen = new WeakSet<Element>();
     const observer = new IntersectionObserver(entries => {
@@ -37,12 +34,13 @@ export default function SiteMotion() {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        if (!motionEnabled()) continue;
-        const stagger = Math.min(index++, 3) * 72;
+        const stagger = Math.min(index++, 3) * 95;
+        const distance = target.matches(".p-section-heading,.principle-row,.section-heading") ? 30
+          : target.matches("figure,.p-about>div,.p-journal") ? 50 : 40;
         target.animate([
-          { opacity: .06, translate: "0 44px", scale: ".982" },
+          { opacity: .06, translate: `0 ${distance}px`, scale: ".99" },
           { opacity: 1, translate: "0 0", scale: "1" }
-        ], {id: "esggei-entry", duration: 900, delay: stagger, fill: "backwards", easing: "cubic-bezier(.18,.78,.2,1)"});
+        ], {id: "esggei-entry", duration: 825, delay: stagger, fill: "backwards", easing: "cubic-bezier(.18,.78,.2,1)"});
       }
     }, {rootMargin: "0px 0px -4% 0px"});
     function observe() {
@@ -57,7 +55,7 @@ export default function SiteMotion() {
     updates.observe(document.querySelector("main")!, {childList: true, subtree: true});
 
     function highlight(event: PointerEvent) {
-      if (!motionEnabled() || event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse") return;
       const card = (event.target as Element).closest<HTMLElement>(".p-programme,.team-card,.p-involve-links>a,.date-print,.support-section .card");
       if (!card) return;
       const box = card.getBoundingClientRect();
@@ -71,7 +69,6 @@ export default function SiteMotion() {
       observer.disconnect();
       scroll?.destroy();
       desktop.removeEventListener("change", configure);
-      window.removeEventListener("motionchange", configure);
     };
   }, []);
   return null;

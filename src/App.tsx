@@ -38,9 +38,7 @@ function ScrollToTop() {
         document
           .getElementById(hash.slice(1))
           ?.scrollIntoView({
-            behavior: document.documentElement.dataset.motion === "off"
-              ? "instant"
-              : "smooth",
+            behavior: "smooth",
             block: "start",
           });
       };

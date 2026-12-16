@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import MotionSwitch from "./MotionSwitch";
+import ThemeSwitch from "./ThemeSwitch";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "../data";
 export default function Navbar() {
@@ -57,7 +57,7 @@ export default function Navbar() {
             Contact
           </Link>
         </nav>
-        <MotionSwitch />
+        <ThemeSwitch />
         <button
           ref={button}
           type="button"

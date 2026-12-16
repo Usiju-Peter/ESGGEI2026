@@ -112,7 +112,7 @@
  .faq-list details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
  .faq-list details[open]::details-content{height:auto}
 }
-@media(prefers-reduced-motion:reduce){.faq-list details::details-content{transition:none}}
+
 /* Sunlight and soft greens, with plain labels and open links */
 .premium-site{--p-cream:#fcfcf7;--p-soft:#edf5e6}
 .premium-site :is(h1,h2,h3,.page-title,.section-title){font-weight:500;letter-spacing:-.058em}
@@ -287,14 +287,14 @@
 .nav-sub{position:absolute;top:100%;left:50%;padding-top:10px;opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .28s,visibility .28s,transform .35s var(--ease)}
 .nav-sub a{min-width:132px;background:#fffef9;border-radius:12px;padding:4px 20px;box-shadow:0 8px 24px #1c421d22}
 .nav-cluster:not([data-dismissed]):is(:hover,:focus-within) .nav-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.motion-switch{display:grid;place-items:center;width:44px;height:44px;color:var(--p-emerald);cursor:pointer}
-.motion-switch:hover{color:#844818;transform:scale(1.12)}
+.theme-switch{display:grid;place-items:center;width:44px;height:44px;color:var(--p-emerald);cursor:pointer}
+.theme-switch:hover{color:#844818;transform:scale(1.12)}
 @media(min-width:780px){
  .premium-site .desktop-navigation{display:flex}
  .premium-site :is(.mobile-menu-button,.mobile-navigation){display:none}
 }
 @media(max-width:779px){
- .motion-switch{margin-left:auto}
+ .theme-switch{margin-left:auto}
  .premium-site .site-header .header-layout{min-height:50px;padding:3px 7px 3px 10px}
 }
 .premium-site :is(.p-hero,.brand-intro){
@@ -333,4 +333,3 @@
  .premium-site .brand-intro .page-title{font-size:clamp(32px,8.2vw,48px)}
  .premium-site .brand-intro .intro-summary{font-size:16px}
 }
-html:not([data-motion="on"]) .premium-site *,html:not([data-motion="on"]) .premium-site :is(*)::before,html:not([data-motion="on"]) .premium-site :is(*)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

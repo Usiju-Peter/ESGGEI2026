@@ -27,6 +27,7 @@ const structuredData = () => ({
         .replace(/<meta\s+(?:name|property)="([^"]+)"\s+content="[^"]*"\s*\/>/g,
           (tag, key: string) => values[key] === undefined ? tag : tag.replace(/content="[^"]*"/, `content="${escapeHtml(values[key])}"`));
       return { html: updated, tags: [
+        { tag: 'script', attrs: { src: '/theme-init.js' }, injectTo: 'head-prepend' as const },
         { tag: 'meta', attrs: { property: 'og:site_name', content: brandName }, injectTo: 'head' as const },
         { tag: 'script', attrs: { type: 'application/ld+json', id: 'page-structured-data' }, children: JSON.stringify(buildStructuredData(route)).replace(/</g, '\\u003c'), injectTo: 'head' as const }
       ] };
