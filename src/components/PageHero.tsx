@@ -1,9 +1,8 @@
-import DocumentaryImage from "./DocumentaryImage";
 import { useLocation } from "react-router-dom";
 
 const photos: Record<string, string> = {
-  "/about": "18", "/blog": "27", "/team": "29",
-  "/partner": "12", "/gallery": "03", "/projects": "13",
+  "/about": "community", "/blog": "desk", "/team": "plant",
+  "/partner": "study", "/gallery": "gallery", "/projects": "field",
 };
 
 interface PageHeroProps {
@@ -20,10 +19,10 @@ export default function PageHero({
   const photo = photos[useLocation().pathname];
   return (
     <section className={photo ? "page-intro field-intro" : "page-intro"}>
-      {photo && <DocumentaryImage src={`/images/gallery/outreach-${photo}.webp`} alt="" fetchPriority="high" />}
+      {photo && <img src={photo === "gallery" ? "/images/gallery/outreach-03.webp" : `/images/editorial/${photo}.webp`} alt="" fetchPriority="high" />}
       <div className="site-container intro-layout">
         <div>
-          <p className="eyebrow">{badge}</p>
+          <p className="eyebrow">{badge.replace(/^0[1-6] \/ /, "")}</p>
           <h1 className="page-title">{title}</h1>
         </div>
         <p className="intro-summary">{subtitle}</p>

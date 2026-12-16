@@ -26,10 +26,10 @@ export const blogPosts: BlogPost[] = [
       "EarthSprings Global Grace Empowerment Initiative was created around a simple conviction: practical support, rooted in dignity, can help communities create lasting possibilities.",
     description:
       "Learn how EarthSprings Global Grace Empowerment Initiative connects education, sustainable agriculture, literacy, advocacy, and social support in its work with underserved communities.",
-    heroImage: "/images/gallery/outreach-25.webp",
-    heroAlt: "EarthSprings team and community leaders at an outreach gathering",
-    heroWidth: 1200,
-    heroHeight: 900,
+    heroImage: "/images/editorial/seed.webp",
+    heroAlt: "Hands holding a young seedling",
+    heroWidth: 1280,
+    heroHeight: 853,
     publishedDate: "2026-08-14",
     content: [
       {
@@ -66,10 +66,10 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/images/gallery/outreach-13.webp",
-        alt: "EarthSprings outreach team preparing health supplies with community volunteers",
-        width: 1200,
-        height: 1600,
+        src: "/images/editorial/desk.webp",
+        alt: "Students writing in their notebooks",
+        width: 1280,
+        height: 853,
       },
       { type: "heading", text: "Turning purpose into action" },
       {
@@ -105,10 +105,10 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "image",
-        src: "/images/gallery/outreach-28.webp",
-        alt: "Community members gathered together during an EarthSprings outreach",
-        width: 1200,
-        height: 1600,
+        src: "/images/editorial/plant.webp",
+        alt: "Planting a seedling in fresh soil",
+        width: 1280,
+        height: 853,
       },
       { type: "heading", text: "Looking ahead" },
       {

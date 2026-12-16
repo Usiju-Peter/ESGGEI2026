@@ -1,4 +1,3 @@
-import DocumentaryImage from "../components/DocumentaryImage";
 import ArticleShare from "../components/ArticleShare";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { formatPublishedDate, getBlogPost, getReadingTime } from "../blogData";
@@ -23,7 +22,7 @@ export default function BlogArticle() {
             </time>
           </p>
           <figure className="my-8">
-            <DocumentaryImage
+            <img
               src={post.heroImage}
               alt={post.heroAlt}
               width={post.heroWidth}
@@ -53,7 +52,7 @@ export default function BlogArticle() {
                 </h2>
               ) : block.type === "image" ? (
                 <figure className="my-8" key={index}>
-                  <DocumentaryImage
+                  <img
                     src={block.src}
                     alt={block.alt}
                     width={block.width}

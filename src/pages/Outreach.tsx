@@ -1,7 +1,6 @@
-import DocumentaryImage from "../components/DocumentaryImage";
 import ArticleShare from "../components/ArticleShare";
 import { Link } from "react-router-dom";
-import { featuredProject, galleryImages } from "../data";
+import { featuredProject } from "../data";
 import { useSEO } from "../lib/seo";
 export default function Outreach() {
   useSEO("/projects/guruku-gbayi-outreach");
@@ -31,21 +30,6 @@ export default function Outreach() {
             an integrated agriculture and medical outreach. Registration, health
             screening, care and support formed part of the community gathering.
           </p>
-          <figure className="my-8">
-            <DocumentaryImage
-              src={featuredProject.image}
-              alt={featuredProject.imageAlt}
-              width="1200"
-              height="1600"
-              fetchPriority="high"
-              decoding="async"
-              className="article-photo"
-            />
-            <figcaption className="mt-3 text-sm text-charcoal/80">
-              The banner for ESGGEI’s Integrated Agriculture &amp; Medical
-              Outreach.
-            </figcaption>
-          </figure>
           <h2 className="section-title mt-8">
             Activities documented in the outreach gallery
           </h2>
@@ -55,26 +39,6 @@ export default function Outreach() {
             outreach team and community representatives. They provide a visual
             record of participation and activities.
           </p>
-          <div className="my-8 grid gap-6 sm:grid-cols-2">
-            {[
-              galleryImages[9],
-              galleryImages[10],
-              galleryImages[12],
-              galleryImages[24],
-            ].map((image) => (
-              <figure key={image.src}>
-                <DocumentaryImage
-                  {...image}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full rounded-xl object-cover"
-                />
-                <figcaption className="mt-3 text-sm text-charcoal/80">
-                  {image.alt}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
           <h2 className="section-title mt-8">
             Connecting community needs and practical support
           </h2>

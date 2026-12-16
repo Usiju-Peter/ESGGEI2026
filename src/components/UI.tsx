@@ -1,4 +1,3 @@
-import DocumentaryImage from "./DocumentaryImage";
 import { Link, type LinkProps } from "react-router-dom";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
@@ -57,17 +56,9 @@ export function CallToAction({
 export function ProjectFeature() {
   return (
     <article className="project-feature">
-      <figure>
-        <DocumentaryImage
-          src="/images/gallery/outreach-25.webp"
-          alt="EarthSprings team and community leaders gathered at the Guruku Gbayi outreach"
-          width="1200"
-          height="900"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>Guruku Gbayi Community · Nasarawa State</figcaption>
-      </figure>
+      <Link className="date-print" to="/projects/guruku-gbayi-outreach" aria-label="Read the Guruku Gbayi outreach report">
+        <span>Guruku Gbayi</span><strong>27</strong><span>June 2026</span>
+      </Link>
       <div className="project-feature-copy">
         <p className="eyebrow">
           Documented outreach ·{" "}

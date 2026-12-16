@@ -31,7 +31,7 @@ export const pageMetadata: Record<string, PageMetadata> = {
   "/projects/guruku-gbayi-outreach": {
     "title": "Guruku Gbayi Agriculture & Medical Outreach | ESGGEI",
     "description": "ESGGEI’s integrated agriculture and medical outreach in Guruku Gbayi, Karu LGA, Nasarawa State, on 27 June 2026. Explore activities and outreach photographs.",
-    "image": "/images/gallery/outreach-01.webp",
+    "image": "/images/og/esggei-share.jpg",
     "type": "website"
   },
   "/gallery": {
@@ -43,7 +43,7 @@ export const pageMetadata: Record<string, PageMetadata> = {
   "/blog": {
     "title": "Blog - EarthSprings Global Grace Empowerment Initiative (ESGGEI)",
     "description": "Stories, ideas and reflections from EarthSprings Global Grace Empowerment Initiative and the communities we serve.",
-    "image": "/images/gallery/outreach-25.webp",
+    "image": "/images/editorial/seed.webp",
     "type": "website"
   },
   "/team": {

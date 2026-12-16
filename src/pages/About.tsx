@@ -1,4 +1,3 @@
-import DocumentaryImage from "../components/DocumentaryImage";
 import PageHero from "../components/PageHero";
 import TeamGrid from "../components/TeamGrid";
 import { ActionLink, CallToAction, SectionHeading } from "../components/UI";
@@ -59,16 +58,7 @@ export default function About() {
         </div>
       </section>
       <figure className="site-container about-documentary">
-        <DocumentaryImage
-          src="/images/gallery/outreach-24.webp"
-          width="1200"
-          height="900"
-          alt="Community members gathered beneath the EarthSprings outreach canopy"
-          loading="lazy"
-        />
-        <figcaption>
-          Local voices. Shared priorities. · Guruku Gbayi, Nasarawa State
-        </figcaption>
+        <img src="/images/editorial/learning.webp" width="1280" height="853" alt="Students working at their desks in a classroom" loading="lazy" />
       </figure>
       <section id="how-we-work" className="section about-approach">
         <div className="site-container">

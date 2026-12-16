@@ -20,6 +20,6 @@ export function buildStructuredData(path: string) {
     { '@type': path === '/about' ? 'AboutPage' : path === '/partner' ? 'ContactPage' : 'WebPage', '@id': url + '#webpage', url, name: path === '/' ? homeTitle : pageNames[path], isPartOf: { '@id': origin + '/#website' }, breadcrumb: { '@id': url + '#breadcrumb' } },
     { '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: breadcrumbs(path).map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: origin + item.path })) }
   ];
-  if (path === '/blog/from-purpose-to-action') graph.push({ '@type': 'BlogPosting', '@id': url + '#article', headline: 'From Purpose to Action: The Story Behind EarthSprings', datePublished: '2026-08-14', image: origin + '/images/gallery/outreach-25.webp', author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, mainEntityOfPage: { '@id': url + '#webpage' } });
+  if (path === '/blog/from-purpose-to-action') graph.push({ '@type': 'BlogPosting', '@id': url + '#article', headline: 'From Purpose to Action: The Story Behind EarthSprings', datePublished: '2026-08-14', image: origin + '/images/editorial/seed.webp', author: { '@id': origin + '/#organization' }, publisher: { '@id': origin + '/#organization' }, mainEntityOfPage: { '@id': url + '#webpage' } });
   return { '@context': 'https://schema.org', '@graph': graph };
 }

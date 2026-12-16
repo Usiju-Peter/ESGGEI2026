@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
-  ArrowLeft,
+
 } from "lucide-react";
 import { projectsData } from "../data";
 import { blogPosts, formatPublishedDate } from "../blogData";
@@ -59,20 +59,11 @@ export default function Home() {
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
-  const [slide, setSlide] = useState(0);
-  const photos = [
-    ["28-home", "Community members gathered during an EarthSprings outreach"],
-    ["18", "Participants seated under the trees at Guruku Gbayi"],
-    ["29", "Volunteers and community members at the outreach"],
-  ];
   const post = blogPosts[0];
   return (
     <div className="premium-home" ref={root}>
       <section className="p-hero p-wrap">
         <div className="p-hero-copy">
-          <p className="p-kicker">
-            <span /> ESGGEI · Community empowerment in Nigeria
-          </p>
           <h1>
             Empowering lives.
             <br />
@@ -82,39 +73,15 @@ export default function Home() {
             Practical support. Shared possibilities. A future shaped with
             communities.
           </p>
-          <p className="p-intro">
-            EarthSprings Global Grace Empowerment Initiative (ESGGEI) connects education,
-            sustainable agriculture, literacy, advocacy and social support for
-            vulnerable communities.
-          </p>
           <div className="p-actions">
             <Action to="/projects">Explore Our Work</Action>
             <Action to="/partner" secondary>
               Partner With Us
             </Action>
           </div>
-          <div className="p-hero-note">
-            <span>People first.</span>
-            <span>Purpose in action.</span>
-          </div>
         </div>
         <figure className="p-hero-photo">
-          <picture key={slide}>
-            {slide === 0 && <source srcSet="/images/gallery/outreach-28-home.avif" type="image/avif" />}
-            <img src={`/images/gallery/outreach-${photos[slide][0]}.webp`}
-              width="1200" height="900" alt={photos[slide][1]} fetchPriority="high" />
-          </picture>
-          <figcaption>
-            <div className="photo-tools">
-              <button aria-label="Previous outreach photo" onClick={() => setSlide((slide + photos.length - 1) % photos.length)}><ArrowLeft size={19} /></button>
-              <span aria-live="polite">0{slide + 1} / 0{photos.length}</span>
-              <button aria-label="Next outreach photo" onClick={() => setSlide((slide + 1) % photos.length)}><ArrowRight size={19} /></button>
-            </div>
-            <Link to="/gallery">
-              Guruku Gbayi, Nasarawa State{" "}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </figcaption>
+          <img src="/images/editorial/portrait.webp" width="2000" height="1371" fetchPriority="high" alt="A smiling woman outdoors by the water" />
         </figure>
       </section>
       <section className="p-proof">
@@ -129,13 +96,18 @@ export default function Home() {
         </div>
       </section>
       <section className="p-section p-wrap p-about" data-reveal>
-        <p className="p-kicker">01 / Who we are</p>
+        <p className="p-kicker">Who we are</p>
         <div>
           <h2>
             Progress begins
             <br />
             with <em>people.</em>
           </h2>
+          <p className="p-intro">
+            EarthSprings Global Grace Empowerment Initiative (ESGGEI) connects education,
+            sustainable agriculture, literacy, advocacy and social support for
+            vulnerable communities.
+          </p>
           <p>
             We listen to local priorities, resources and gaps, then work with
             communities on practical responses. Because education, livelihoods
@@ -146,21 +118,14 @@ export default function Home() {
           </Link>
         </div>
         <figure>
-          <img src="/images/gallery/outreach-13.webp" loading="lazy" alt="Volunteers with outreach supplies" width="600" height="800" />
-          <img
-            src="/images/gallery/outreach-24.webp"
-            width="1200"
-            height="900"
-            alt="Community members gathered beneath the outreach canopy"
-            loading="lazy"
-          />
-          <figcaption>Local voices. Shared priorities. In community. Together.</figcaption>
+          <img src="/images/editorial/field.webp" loading="lazy" alt="A farmer working in a rice paddy" width="1280" height="1920" />
+          <img src="/images/editorial/study.webp" loading="lazy" alt="Two people studying together at a laptop" width="1280" height="853" />
         </figure>
       </section>
       <section className="p-focus p-section">
         <div className="p-wrap">
           <div className="p-section-heading" data-reveal>
-            <p className="p-kicker">02 / Our programme priorities</p>
+            <p className="p-kicker">Our programme priorities</p>
             <h2>
               Different pathways.
               <br />
@@ -176,8 +141,8 @@ export default function Home() {
 
               return (
                 <Link className="p-programme" key={p.id} to={p.href} aria-label={`Explore ${p.title}`} data-reveal>
-                  <span className="p-number">0{i + 1}</span>
-                  <img className="programme-art" src={`/images/priority-${i}.svg`} alt="" width="480" height="280" />
+
+                  <img className="programme-art" src={`/images/editorial/${["learning","harvest","student"][i]}.webp`} alt="" width="480" height="280" />
                   <div>
                     <h3>{p.title}</h3>
                     <p>{p.shortDescription}</p>
@@ -192,18 +157,11 @@ export default function Home() {
         </div>
       </section>
       <section className="p-section p-wrap p-story" data-reveal>
-        <div className="p-story-photo">
-          <img
-            src="/images/gallery/outreach-26.webp"
-            width="1200"
-            height="900"
-            alt="Group gathered around the table at the Guruku Gbayi outreach"
-            loading="lazy"
-          />
-          <span>Purpose, made practical.</span>
-        </div>
+        <Link className="date-print" to="/projects/guruku-gbayi-outreach" aria-label="Guruku Gbayi outreach report, 27 June 2026">
+          <span>Guruku Gbayi</span><strong>27</strong><span>June 2026</span>
+        </Link>
         <div className="p-story-copy">
-          <p className="p-kicker">03 / In the field</p>
+          <p className="p-kicker">In the field</p>
           <p className="p-date">
             <time dateTime="2026-06-27">27 June 2026</time> · Nasarawa State
           </p>
@@ -231,7 +189,7 @@ export default function Home() {
       </section>
       <section className="p-belief p-section">
         <div className="p-wrap" data-reveal>
-          <p className="p-kicker">What we work towards</p>
+          <p className="p-kicker">People first. Purpose in action.</p>
           <h2>
             Every child learns.
             <br />
@@ -251,7 +209,7 @@ export default function Home() {
       </section>
       <section className="p-section p-wrap p-journal" data-reveal>
         <div>
-          <p className="p-kicker">04 / From EarthSprings</p>
+          <p className="p-kicker">From EarthSprings</p>
           <h2>
             The purpose
             <br />

@@ -67,6 +67,7 @@ export default function Footer() {
             </address>
           </div>
         </div>
+        <div className="earth-wordmark" aria-hidden="true">EarthSprings</div>
         <div className="footer-bottom">
           <p>
             © {new Date().getFullYear()} EarthSprings Global Grace Empowerment
