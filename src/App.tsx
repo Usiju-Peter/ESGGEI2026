@@ -38,8 +38,7 @@ function ScrollToTop() {
         document
           .getElementById(hash.slice(1))
           ?.scrollIntoView({
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-              .matches
+            behavior: document.documentElement.dataset.motion === "off"
               ? "instant"
               : "smooth",
             block: "start",

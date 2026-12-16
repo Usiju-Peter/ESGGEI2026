@@ -40,7 +40,20 @@ export default defineConfig(() => {
       react(), 
       tailwindcss(), 
       imagetools(),
-      structuredData()
+      structuredData(),
+      {
+        name: 'preview-prerendered-routes',
+        configurePreviewServer(server) {
+          server.middlewares.use((req, _res, next) => {
+            const url = new URL(req.url || '/', 'http://localhost');
+            const route = url.pathname;
+            if (route !== '/' && Object.hasOwn(pageMetadata, route)) {
+              req.url = route + '/index.html' + url.search;
+            }
+            next();
+          });
+        },
+      }
     ],
     resolve: {
       alias: {

@@ -487,11 +487,7 @@
     min-height: 44px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .premium-site .button {
-    transition: none;
-  }
-}
+
 .article-contents {
   margin-block: 32px 40px;
   border-block: 1px solid var(--p-line);
@@ -523,11 +519,7 @@
     grid-template-columns: 1fr;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-intro .intro-layout {
-    animation: none;
-  }
-}
+
 
 .premium-site .contact-form [role="alert"] {
   color: var(--p-error);

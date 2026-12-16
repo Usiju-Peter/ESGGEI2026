@@ -1,9 +1,10 @@
 import { useEffect } from "react";
+import { motionEnabled } from "./MotionSwitch";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 const targets = [
-  "[data-reveal]", ".p-proof li", ".p-involve-links > a", ".programme-detail",
+  "[data-reveal]", ".p-involve-links > a", ".programme-detail",
   ".team-card", ".principle-row", ".gallery-tile", ".editorial-article figure",
   ".objective-item", ".support-section .card", ".section-heading", ".project-feature",
   ".about-documentary", ".contact-form", ".faq-list details", ".footer-layout > div",
@@ -11,13 +12,13 @@ const targets = [
 
 export default function SiteMotion() {
   useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = matchMedia("(hover:hover) and (pointer:fine)");
     let scroll: Lenis | undefined;
     function configure() {
       scroll?.destroy();
+      if (!motionEnabled()) document.getAnimations().filter(a => a instanceof Animation && a.id === "esggei-entry").forEach(a => a.cancel());
       scroll = undefined;
-      if (desktop.matches && !reduced.matches) {
+      if (desktop.matches && motionEnabled()) {
         scroll = new Lenis({
           autoRaf: true, lerp: .112, wheelMultiplier: 1.04,
           smoothWheel: true, syncTouch: false, anchors: false,
@@ -28,7 +29,7 @@ export default function SiteMotion() {
     }
     configure();
     desktop.addEventListener("change", configure);
-    reduced.addEventListener("change", configure);
+    window.addEventListener("motionchange", configure);
 
     const seen = new WeakSet<Element>();
     const observer = new IntersectionObserver(entries => {
@@ -36,12 +37,12 @@ export default function SiteMotion() {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        if (reduced.matches) continue;
+        if (!motionEnabled()) continue;
         const stagger = Math.min(index++, 3) * 72;
         target.animate([
-          { opacity: .15, translate: "0 34px", scale: ".982" },
+          { opacity: .06, translate: "0 44px", scale: ".982" },
           { opacity: 1, translate: "0 0", scale: "1" }
-        ], {duration: 790, delay: stagger, fill: "backwards", easing: "cubic-bezier(.18,.78,.2,1)"});
+        ], {id: "esggei-entry", duration: 900, delay: stagger, fill: "backwards", easing: "cubic-bezier(.18,.78,.2,1)"});
       }
     }, {rootMargin: "0px 0px -4% 0px"});
     function observe() {
@@ -56,7 +57,7 @@ export default function SiteMotion() {
     updates.observe(document.querySelector("main")!, {childList: true, subtree: true});
 
     function highlight(event: PointerEvent) {
-      if (reduced.matches || event.pointerType !== "mouse") return;
+      if (!motionEnabled() || event.pointerType !== "mouse") return;
       const card = (event.target as Element).closest<HTMLElement>(".p-programme,.team-card,.p-involve-links>a,.date-print,.support-section .card");
       if (!card) return;
       const box = card.getBoundingClientRect();
@@ -70,7 +71,7 @@ export default function SiteMotion() {
       observer.disconnect();
       scroll?.destroy();
       desktop.removeEventListener("change", configure);
-      reduced.removeEventListener("change", configure);
+      window.removeEventListener("motionchange", configure);
     };
   }, []);
   return null;

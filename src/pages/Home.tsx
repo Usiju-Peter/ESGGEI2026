@@ -1,4 +1,5 @@
 
+import Emblem from "../components/Emblem";
 import { Link } from "react-router-dom";
 
 import { projectsData } from "../data";
@@ -47,20 +48,7 @@ export default function Home() {
             </Action>
           </div>
         </div>
-        <figure className="p-hero-photo">
-          <img src="/images/editorial/portrait.webp" width="2000" height="1371" fetchPriority="high" alt="A smiling woman outdoors by the water" />
-        </figure>
-      </section>
-      <section className="p-proof">
-        <div className="p-wrap">
-          <p>A connected approach to community development</p>
-          <ul>
-            <li>Education & literacy</li>
-            <li>Sustainable livelihoods</li>
-            <li>Gender equity</li>
-            <li>Community support</li>
-          </ul>
-        </div>
+        <Emblem />
       </section>
       <section className="p-section p-wrap p-about" data-reveal>
         <p className="p-kicker">Who we are</p>

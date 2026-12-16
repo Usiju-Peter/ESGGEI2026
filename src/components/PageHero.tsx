@@ -1,9 +1,4 @@
-import { useLocation } from "react-router-dom";
-
-const photos: Record<string, string> = {
-  "/about": "community", "/blog": "desk", "/team": "plant",
-  "/partner": "study", "/gallery": "gallery", "/projects": "field",
-};
+import Emblem from "./Emblem";
 
 interface PageHeroProps {
   badge?: string;
@@ -16,10 +11,9 @@ export default function PageHero({
   title,
   subtitle,
 }: PageHeroProps) {
-  const photo = photos[useLocation().pathname];
   return (
-    <section className={photo ? "page-intro field-intro" : "page-intro"}>
-      {photo && <img src={photo === "gallery" ? "/images/gallery/outreach-03.webp" : `/images/editorial/${photo}.webp`} alt="" fetchPriority="high" />}
+    <section className="page-intro brand-intro">
+      <Emblem />
       <div className="site-container intro-layout">
         <div>
           <p className="eyebrow">{badge.replace(/^0[1-6] \/ /, "")}</p>

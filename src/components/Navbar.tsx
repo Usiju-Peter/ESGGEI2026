@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import MotionSwitch from "./MotionSwitch";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "../data";
 export default function Navbar() {
@@ -32,23 +33,31 @@ export default function Navbar() {
           <span>ESGGEI</span>
         </Link>
         <nav className="desktop-navigation" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              aria-current={active(link.href) ? "page" : undefined}
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.filter(link => ["/about","/projects","/blog"].includes(link.href)).map(link => {
+            const child = link.href === "/about" ? navLinks.find(item => item.href === "/team") :
+              link.href === "/projects" ? navLinks.find(item => item.href === "/gallery") : null;
+            return <div className="nav-cluster" key={link.href}
+              onKeyDown={event => {
+                if (event.key === "Escape") {
+                  event.currentTarget.querySelector("a")?.focus();
+                  event.currentTarget.dataset.dismissed = "true";
+                }
+              }}
+              onPointerEnter={event => delete event.currentTarget.dataset.dismissed}
+              onFocus={event => delete event.currentTarget.dataset.dismissed}>
+              <Link to={link.href} aria-current={active(link.href) ? "page" : undefined}>{link.name}</Link>
+              {child && <div className="nav-sub"><Link to={child.href} aria-current={active(child.href) ? "page" : undefined}>{child.name}</Link></div>}
+            </div>;
+          })}
           <Link
             className="button button-light"
             to="/partner"
             aria-current={active("/partner") ? "page" : undefined}
           >
-            Contact Us
+            Contact
           </Link>
         </nav>
+        <MotionSwitch />
         <button
           ref={button}
           type="button"
