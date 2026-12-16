@@ -42,7 +42,6 @@ export default function Projects() {
           </nav>
           <div className="programme-entries">
             {projectsData.map((programme, index) => {
-              const Icon = programme.icon;
               return (
                 <article
                   id={programme.id}
@@ -50,13 +49,15 @@ export default function Projects() {
                   className="programme-detail"
                 >
                   <div>
-                    <img className="programme-art" loading="lazy" src={`/images/editorial/${["learning","harvest","student"][index]}.webp`} alt="" width="480" height="280" />
-                    <p className="eyebrow">Programme priority / 0{index + 1}</p>
-                    <Icon
-                      size={28}
-                      className="programme-icon mb-4"
-                      aria-hidden="true"
+                    <img
+                      className="programme-art"
+                      loading="lazy"
+                      src={`/images/editorial/${["learning", "harvest", "student"][index]}.webp`}
+                      alt=""
+                      width="480"
+                      height="280"
                     />
+
                     <h3 className="card-title">{programme.title}</h3>
                     <p className="mt-3 text-muted">{programme.description}</p>
                     <ActionLink to="/partner" variant="text" className="mt-3">
@@ -67,7 +68,7 @@ export default function Projects() {
                     <h4 className="font-sans text-base font-semibold">
                       Key activities
                     </h4>
-                    <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
+                    <ul className="mt-3 space-y-2 text-muted">
                       {programme.keyActivities.map((activity) => (
                         <li key={activity}>{activity}</li>
                       ))}

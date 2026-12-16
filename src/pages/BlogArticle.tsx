@@ -16,7 +16,7 @@ export default function BlogArticle() {
           <h1 className="page-title">{post.title}</h1>
           <p className="mt-5 text-lg text-muted">{post.excerpt}</p>
           <p className="mt-4 text-sm text-muted">
-            {getReadingTime(post)} min read · Published{" "}
+            {getReadingTime(post)} min read, published{" "}
             <time dateTime={post.publishedDate}>
               {formatPublishedDate(post.publishedDate)}
             </time>

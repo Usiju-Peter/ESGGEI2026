@@ -1,62 +1,35 @@
-import {
-  BookOpen,
-  Check,
-  HandHeart,
-  Handshake,
-  Leaf,
-  Users,
-  Heart,
-  MapPin,
-} from "lucide-react";
 import { Link } from "react-router-dom";
-import {
-  projectsData,
-  galleryImages,
-  teamData,
-  partnerOptionsData,
-} from "../data";
+import { projectsData } from "../data";
 import { blogPosts } from "../blogData";
 import { useSEO } from "../lib/seo";
 import "./premium-home.css";
 
-const metrics = [
-  [projectsData.length, "Programme priorities", "/projects"],
-  [teamData.length, "Leadership profiles", "/team"],
-  [galleryImages.length, "Field photographs", "/gallery"],
-  [partnerOptionsData.length, "Ways to partner", "/partner#partnership"],
-] as const;
 const principles = [
   {
-    icon: Users,
     title: "Community first",
     text: "We start by listening to what families need and what they already have to build on.",
   },
   {
-    icon: BookOpen,
     title: "Open reporting",
     text: "Our reports and field photographs show what happened, where we worked and who took part.",
   },
   {
-    icon: Leaf,
     title: "Lasting skills",
     text: "Learning to read or grow a crop gives people skills they can use and share for years.",
   },
 ];
 const support = [
   {
-    icon: Handshake,
     title: "Discuss a partnership",
     text: "Funding, expertise or in-kind support.",
     hash: "partnership",
   },
   {
-    icon: Users,
     title: "Volunteer your time",
     text: "Share your skills, location and availability.",
     hash: "volunteer",
   },
   {
-    icon: HandHeart,
     title: "Support our work",
     text: "Help provide seeds and learning kits.",
     hash: "support",
@@ -116,16 +89,6 @@ export default function Home() {
                 Explore Our Work
               </Link>
             </div>
-            <Link className="faces" to="/team">
-              <span>
-                {teamData.map((person) => (
-                  <img key={person.image} src={person.image} alt="" />
-                ))}
-              </span>
-              <span>
-                <b>Meet our team</b>People behind ESGGEI
-              </span>
-            </Link>
           </div>
           <figure className="welcome-photo">
             <img
@@ -133,30 +96,7 @@ export default function Home() {
               alt="Smiling children reaching towards the camera"
               fetchPriority="high"
             />
-            <span className="country">
-              <MapPin size={15} /> Nigeria
-            </span>
-            <Link className="fact" to="/projects">
-              <HandHeart />
-              <span>
-                <b>{projectsData.length}</b>Programme priorities
-              </span>
-            </Link>
           </figure>
-        </div>
-      </section>
-      <section className="n-wrap n-block">
-        <header data-reveal>
-          <span className="n-label">Our work</span>
-          <h2>ESGGEI at a glance</h2>
-        </header>
-        <div className="metrics">
-          {metrics.map(([count, title, url]) => (
-            <Link key={title} to={url} data-reveal>
-              <strong>{count}</strong>
-              {title}
-            </Link>
-          ))}
         </div>
       </section>
       <section className="tint">
@@ -180,10 +120,7 @@ export default function Home() {
                 "Agricultural training for women and young people",
                 "Advocacy and protection for girls",
               ].map((item) => (
-                <li key={item}>
-                  <Check />
-                  {item}
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <Link className="n-btn" to="/about">
@@ -241,10 +178,7 @@ export default function Home() {
                 "Agriculture",
                 "Advocacy",
               ].map((item) => (
-                <li key={item}>
-                  <Check />
-                  {item}
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <Link className="n-btn" to="/partner#volunteer">
@@ -262,7 +196,6 @@ export default function Home() {
           {principles.map((item) => (
             <article className="n-card" key={item.title} data-reveal>
               <div>
-                <item.icon />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </div>
@@ -326,7 +259,6 @@ export default function Home() {
           <div className="n-support">
             {support.map((item) => (
               <Link key={item.hash} data-reveal to={"/partner#" + item.hash}>
-                <item.icon />
                 <span>
                   <b>{item.title}</b>
                   {item.text}
@@ -338,7 +270,6 @@ export default function Home() {
       </section>
       <section className="forest">
         <header className="n-wrap n-block" data-reveal>
-          <Heart />
           <h2>Let’s work together.</h2>
           <Link className="n-btn" to="/partner">
             Contact Our Team

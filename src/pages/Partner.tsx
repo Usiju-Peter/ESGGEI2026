@@ -3,7 +3,7 @@ import * as React from "react";
 import { useState } from "react";
 
 import PageHero from "../components/PageHero";
-import { Mail, Phone, CheckCircle2, Copy, Check } from "lucide-react";
+
 import { ActionLink, SectionHeading } from "../components/UI";
 import { SocialIcon, socialLinks } from "../components/Footer";
 
@@ -14,14 +14,28 @@ export default function Partner() {
   const { hash: locationHash } = useLocation();
   const [hash, setHash] = useState("");
   React.useEffect(() => setHash(locationHash), [locationHash]);
-  const enquiry = hash === "#volunteer"
-    ? { id: "volunteer", title: "Enquire about volunteering", subject: "Volunteering with ESGGEI", hint: "Tell us about your skills, where you’re based and when you’re available." }
-    : hash === "#partnership"
-      ? { id: "partnership", title: "Discuss a partnership", subject: "Partnering with ESGGEI", hint: "Tell us about your organisation, the programme you’re interested in and how you’d like to help." }
-      : undefined;
+  const enquiry =
+    hash === "#volunteer"
+      ? {
+          id: "volunteer",
+          title: "Enquire about volunteering",
+          subject: "Volunteering with ESGGEI",
+          hint: "Tell us about your skills, where you’re based and when you’re available.",
+        }
+      : hash === "#partnership"
+        ? {
+            id: "partnership",
+            title: "Discuss a partnership",
+            subject: "Partnering with ESGGEI",
+            hint: "Tell us about your organisation, the programme you’re interested in and how you’d like to help.",
+          }
+        : undefined;
 
   React.useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({behavior: "smooth"});
+    if (hash)
+      document
+        .getElementById(hash.slice(1))
+        ?.scrollIntoView({ behavior: "smooth" });
   }, [hash]);
   const [formStatus, setFormStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -100,17 +114,11 @@ export default function Partner() {
           <div className="contact-direct contact-details">
             <div>
               <h2>Email Us</h2>
-              <a href="mailto:esggei@gmail.com">
-                <Mail aria-hidden="true" size={18} />
-                esggei@gmail.com
-              </a>
+              <a href="mailto:esggei@gmail.com">esggei@gmail.com</a>
             </div>
             <div>
               <h2>Call Us</h2>
-              <a href="tel:+2348064676210">
-                <Phone aria-hidden="true" size={18} />
-                0806 467 6210
-              </a>
+              <a href="tel:+2348064676210">0806 467 6210</a>
             </div>
           </div>
           <div className="contact-form min-w-0">
@@ -123,11 +131,6 @@ export default function Partner() {
                 ref={successRef}
                 className="card"
               >
-                <CheckCircle2
-                  aria-hidden="true"
-                  size={32}
-                  className="text-primary"
-                />
                 <h2 className="card-title mt-4">Thank you for reaching out.</h2>
                 <p className="mt-3 text-muted">
                   The form service has accepted your message. If you need to
@@ -147,7 +150,9 @@ export default function Partner() {
                 className="card grid min-w-0 gap-5"
                 aria-label="Enquiry form"
               >
-                <h2 className="card-title">{enquiry?.title ?? "Send an enquiry"}</h2>
+                <h2 className="card-title">
+                  {enquiry?.title ?? "Send an enquiry"}
+                </h2>
                 {enquiry && <p>{enquiry.hint}</p>}
                 <p className="text-sm text-muted">
                   All fields are required except your telephone number. Please
@@ -201,7 +206,13 @@ export default function Partner() {
                   </div>
                   <div className="form-field">
                     <label htmlFor="subject">Subject</label>
-                    <input key={enquiry?.id} id="subject" name="subject" defaultValue={enquiry?.subject} required />
+                    <input
+                      key={enquiry?.id}
+                      id="subject"
+                      name="subject"
+                      defaultValue={enquiry?.subject}
+                      required
+                    />
                   </div>
                 </div>
                 <div className="form-field">
@@ -286,11 +297,6 @@ export default function Partner() {
                 onClick={() => handleCopy("5601549746")}
                 className="button button-secondary mt-5"
               >
-                {copiedText === "5601549746" ? (
-                  <Check size={18} aria-hidden="true" />
-                ) : (
-                  <Copy size={18} aria-hidden="true" />
-                )}
                 {copiedText === "5601549746"
                   ? "Copied Account Number!"
                   : "Copy Account Details"}
@@ -313,17 +319,20 @@ export default function Partner() {
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((link) => (
                 <a
-                  className="profile-link" key={link.href}
+                  className="profile-link"
+                  key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
                 >
                   <SocialIcon name={link.name} />
-                  <span className="sr-only">{link.name} (opens in a new tab)</span>
+                  <span className="sr-only">
+                    {link.name} (opens in a new tab)
+                  </span>
                 </a>
               ))}
             </div>
-            <div className="mt-8 border-t border-primary/20 pt-6">
+            <div className="mt-8 pt-6">
               <h3 className="card-title">
                 Partnership and volunteering questions
               </h3>

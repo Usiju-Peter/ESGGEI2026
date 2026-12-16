@@ -58,7 +58,13 @@ export default function About() {
         </div>
       </section>
       <figure className="site-container about-documentary">
-        <img src="/images/editorial/learning.webp" width="1280" height="853" alt="Students working at their desks in a classroom" loading="lazy" />
+        <img
+          src="/images/editorial/learning.webp"
+          width="1280"
+          height="853"
+          alt="Students working at their desks in a classroom"
+          loading="lazy"
+        />
       </figure>
       <section id="how-we-work" className="section about-approach">
         <div className="site-container">
@@ -85,11 +91,8 @@ export default function About() {
                 "Built to last",
                 "We focus on practical skills, shared ownership and approaches that can continue beyond a single intervention.",
               ],
-            ].map(([title, text], index) => (
+            ].map(([title, text]) => (
               <div className="principle-row" key={title}>
-                <span className="principle-number" aria-hidden="true">
-                  0{index + 1}
-                </span>
                 <h3 className="card-title">{title}</h3>
                 <p className="mt-3 text-muted">{text}</p>
               </div>

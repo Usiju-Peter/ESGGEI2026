@@ -55,12 +55,21 @@ export function CallToAction({
 export function ProjectFeature() {
   return (
     <article className="project-feature">
-      <Link className="date-print" to="/projects/guruku-gbayi-outreach" aria-label="Read the Guruku Gbayi outreach report">
-        <span>Guruku Gbayi</span><strong>27</strong><span>June 2026</span>
+      <Link
+        className="feature-photo"
+        to="/projects/guruku-gbayi-outreach"
+        aria-label="Read the Guruku Gbayi outreach report"
+      >
+        <img
+          src="/images/editorial/plant.webp"
+          width="1280"
+          height="853"
+          alt=""
+        />
       </Link>
       <div className="project-feature-copy">
         <p className="eyebrow">
-          Documented outreach ·{" "}
+          Documented outreach,{" "}
           <time dateTime="2026-06-27">{featuredProject.date}</time>
         </p>
         <h2 className="section-title">{featuredProject.title}</h2>

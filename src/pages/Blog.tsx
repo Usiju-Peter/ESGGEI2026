@@ -35,7 +35,7 @@ export default function Blog() {
               </h2>
               <p>{post.excerpt}</p>
               <p className="text-sm">
-                {getReadingTime(post)} min read · Published{" "}
+                {getReadingTime(post)} min read, published{" "}
                 <time dateTime={post.publishedDate}>
                   {formatPublishedDate(post.publishedDate)}
                 </time>
@@ -45,7 +45,7 @@ export default function Blog() {
               </ActionLink>
             </div>
           </article>
-          <p className="mt-8 border-t border-primary/20 pt-5 text-muted">
+          <p className="mt-8 text-muted">
             More stories from our work and communities will be shared here.
           </p>
         </div>

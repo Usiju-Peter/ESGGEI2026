@@ -1,5 +1,3 @@
-import Emblem from "./Emblem";
-
 interface PageHeroProps {
   badge?: string;
   title: string;
@@ -13,7 +11,6 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="page-intro brand-intro">
-      <Emblem />
       <div className="site-container intro-layout">
         <div>
           <p className="eyebrow">{badge.replace(/^0[1-6] \/ /, "")}</p>

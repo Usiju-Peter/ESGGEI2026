@@ -8,7 +8,7 @@ export default function Outreach() {
     <article className="section section-white editorial-article outreach-article">
       <div className="site-container">
         <div className="reading-width">
-          <p className="eyebrow">Community outreach · Nasarawa State</p>
+          <p className="eyebrow">Community outreach, Nasarawa State</p>
           <h1 className="page-title">
             Integrated Agriculture &amp; Medical Outreach in Guruku Gbayi
           </h1>
