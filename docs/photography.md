@@ -12,3 +12,5 @@ Illustrative Pexels photographs. These do not document ESGGEI events or identify
 - [plant](https://www.pexels.com/photo/7728921/)
 - [study](https://www.pexels.com/photo/9490629/)
 - [field](https://www.pexels.com/photo/34181067/)
+- smiles.webp — [Pexels 20333030](https://www.pexels.com/photo/a-group-of-kids-holding-their-fists-up-and-smiling-20333030/), illustrative homepage photograph.
+- children.webp — [Pexels 30037382](https://www.pexels.com/photo/30037382/), illustrative vision photograph.

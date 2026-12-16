@@ -29,32 +29,30 @@ export default function Navbar() {
     <header className="site-header">
       <div className="site-container header-layout">
         <Link to="/" className="brand" aria-label="ESGGEI home">
-          <img src="/images/logo-small.webp" alt="ESGGEI logo" width="70" height="43" />
+          <img
+            src="/images/logo-small.webp"
+            alt="ESGGEI logo"
+            width="70"
+            height="43"
+          />
           <span>ESGGEI</span>
         </Link>
         <nav className="desktop-navigation" aria-label="Main navigation">
-          {navLinks.filter(link => ["/about","/projects","/blog"].includes(link.href)).map(link => {
-            const child = link.href === "/about" ? navLinks.find(item => item.href === "/team") :
-              link.href === "/projects" ? navLinks.find(item => item.href === "/gallery") : null;
-            return <div className="nav-cluster" key={link.href}
-              onKeyDown={event => {
-                if (event.key === "Escape") {
-                  event.currentTarget.querySelector("a")?.focus();
-                  event.currentTarget.dataset.dismissed = "true";
-                }
-              }}
-              onPointerEnter={event => delete event.currentTarget.dataset.dismissed}
-              onFocus={event => delete event.currentTarget.dataset.dismissed}>
-              <Link to={link.href} aria-current={active(link.href) ? "page" : undefined}>{link.name}</Link>
-              {child && <div className="nav-sub"><Link to={child.href} aria-current={active(child.href) ? "page" : undefined}>{child.name}</Link></div>}
-            </div>;
-          })}
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              aria-current={active(link.href) ? "page" : undefined}
+            >
+              {link.name === "About" ? "About Us" : link.name}
+            </Link>
+          ))}
           <Link
             className="button button-light"
             to="/partner"
             aria-current={active("/partner") ? "page" : undefined}
           >
-            Contact
+            Get Involved
           </Link>
         </nav>
         <ThemeSwitch />
