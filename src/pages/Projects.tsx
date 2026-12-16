@@ -50,6 +50,7 @@ export default function Projects() {
                   className="programme-detail"
                 >
                   <div>
+                    <img className="programme-art" loading="lazy" src={`/images/priority-${index}.svg`} alt="" width="480" height="280" />
                     <p className="eyebrow">Programme priority / 0{index + 1}</p>
                     <Icon
                       size={28}

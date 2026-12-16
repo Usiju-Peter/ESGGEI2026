@@ -12,3 +12,5 @@ if (rootElement.dataset.prerendered === 'true') {
 } else {
   createRoot(rootElement).render(app);
 }
+
+import './styles/field.css';

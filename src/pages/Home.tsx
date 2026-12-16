@@ -1,11 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
-  Sprout,
-  BookOpen,
-  Users,
+  ArrowLeft,
 } from "lucide-react";
 import { projectsData } from "../data";
 import { blogPosts, formatPublishedDate } from "../blogData";
@@ -61,6 +59,12 @@ export default function Home() {
       .forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+  const [slide, setSlide] = useState(0);
+  const photos = [
+    ["28-home", "Community members gathered during an EarthSprings outreach"],
+    ["18", "Participants seated under the trees at Guruku Gbayi"],
+    ["29", "Volunteers and community members at the outreach"],
+  ];
   const post = blogPosts[0];
   return (
     <div className="premium-home" ref={root}>
@@ -95,21 +99,17 @@ export default function Home() {
           </div>
         </div>
         <figure className="p-hero-photo">
-          <picture>
-            <source
-              srcSet="/images/gallery/outreach-28-home.avif"
-              type="image/avif"
-            />
-            <img
-              src="/images/gallery/outreach-28-home.webp"
-              width="1200"
-              height="900"
-              alt="Community members gathered during an EarthSprings outreach"
-              fetchPriority="high"
-            />
+          <picture key={slide}>
+            {slide === 0 && <source srcSet="/images/gallery/outreach-28-home.avif" type="image/avif" />}
+            <img src={`/images/gallery/outreach-${photos[slide][0]}.webp`}
+              width="1200" height="900" alt={photos[slide][1]} fetchPriority="high" />
           </picture>
           <figcaption>
-            <span>In community. Together.</span>
+            <div className="photo-tools">
+              <button aria-label="Previous outreach photo" onClick={() => setSlide((slide + photos.length - 1) % photos.length)}><ArrowLeft size={19} /></button>
+              <span aria-live="polite">0{slide + 1} / 0{photos.length}</span>
+              <button aria-label="Next outreach photo" onClick={() => setSlide((slide + 1) % photos.length)}><ArrowRight size={19} /></button>
+            </div>
             <Link to="/gallery">
               Guruku Gbayi, Nasarawa State{" "}
               <ArrowUpRight size={18} aria-hidden="true" />
@@ -146,6 +146,7 @@ export default function Home() {
           </Link>
         </div>
         <figure>
+          <img src="/images/gallery/outreach-13.webp" loading="lazy" alt="Volunteers with outreach supplies" width="600" height="800" />
           <img
             src="/images/gallery/outreach-24.webp"
             width="1200"
@@ -153,7 +154,7 @@ export default function Home() {
             alt="Community members gathered beneath the outreach canopy"
             loading="lazy"
           />
-          <figcaption>Local voices. Shared priorities.</figcaption>
+          <figcaption>Local voices. Shared priorities. In community. Together.</figcaption>
         </figure>
       </section>
       <section className="p-focus p-section">
@@ -172,19 +173,19 @@ export default function Home() {
           </div>
           <div className="p-programmes">
             {projectsData.map((p, i) => {
-              const Icon = [BookOpen, Sprout, Users][i];
+
               return (
-                <article className="p-programme" key={p.id} data-reveal>
+                <Link className="p-programme" key={p.id} to={p.href} aria-label={`Explore ${p.title}`} data-reveal>
                   <span className="p-number">0{i + 1}</span>
-                  <Icon size={30} aria-hidden="true" />
+                  <img className="programme-art" src={`/images/priority-${i}.svg`} alt="" width="480" height="280" />
                   <div>
                     <h3>{p.title}</h3>
                     <p>{p.shortDescription}</p>
                   </div>
-                  <Link to={p.href} aria-label={`Explore ${p.title}`}>
+                  <span className="programme-arrow">
                     <ArrowUpRight size={26} aria-hidden="true" />
-                  </Link>
-                </article>
+                  </span>
+                </Link>
               );
             })}
           </div>
@@ -193,16 +194,16 @@ export default function Home() {
       <section className="p-section p-wrap p-story" data-reveal>
         <div className="p-story-photo">
           <img
-            src="/images/gallery/outreach-25.webp"
+            src="/images/gallery/outreach-26.webp"
             width="1200"
             height="900"
-            alt="EarthSprings team and community leaders at the Guruku Gbayi outreach"
+            alt="Group gathered around the table at the Guruku Gbayi outreach"
             loading="lazy"
           />
           <span>Purpose, made practical.</span>
         </div>
         <div className="p-story-copy">
-          <p className="p-kicker">03 / A documented outreach</p>
+          <p className="p-kicker">03 / In the field</p>
           <p className="p-date">
             <time dateTime="2026-06-27">27 June 2026</time> · Nasarawa State
           </p>

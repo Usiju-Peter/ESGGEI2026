@@ -259,7 +259,7 @@
   margin-top: 12px;
   max-width: 55ch;
 }
-.p-programme > a {
+.p-programme > .programme-arrow {
   display: grid;
   place-items: center;
   width: 48px;
@@ -271,7 +271,7 @@
     background 0.2s,
     transform 0.2s;
 }
-.p-programme > a:hover {
+.p-programme > .programme-arrow:hover {
   background: var(--p-citrus);
   transform: rotate(6deg);
 }
@@ -521,7 +521,7 @@
   .p-programme > svg {
     display: none;
   }
-  .p-programme > a {
+  .p-programme > .programme-arrow {
     width: 44px;
     height: 44px;
   }

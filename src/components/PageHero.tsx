@@ -1,3 +1,11 @@
+import DocumentaryImage from "./DocumentaryImage";
+import { useLocation } from "react-router-dom";
+
+const photos: Record<string, string> = {
+  "/about": "18", "/blog": "27", "/team": "29",
+  "/partner": "12", "/gallery": "03", "/projects": "13",
+};
+
 interface PageHeroProps {
   badge?: string;
   title: string;
@@ -9,8 +17,10 @@ export default function PageHero({
   title,
   subtitle,
 }: PageHeroProps) {
+  const photo = photos[useLocation().pathname];
   return (
-    <section className="page-intro">
+    <section className={photo ? "page-intro field-intro" : "page-intro"}>
+      {photo && <DocumentaryImage src={`/images/gallery/outreach-${photo}.webp`} alt="" fetchPriority="high" />}
       <div className="site-container intro-layout">
         <div>
           <p className="eyebrow">{badge}</p>
