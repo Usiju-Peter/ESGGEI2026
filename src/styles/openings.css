@@ -15,7 +15,7 @@ html .premium-site:not(.page-home) .site-header + main {
   margin: 16px 0 22px;
 }
 .opening h1 em {
-  color: var(--n-green);
+  color: var(--n-accent);
   font-style: normal;
 }
 .opening p:not(.eyebrow) {
@@ -50,8 +50,8 @@ html .premium-site:not(.page-home) .site-header + main {
   margin-top: 28px;
   min-height: 48px;
   padding: 12px 24px;
-  background: var(--n-lime);
-  color: #0b2e2a;
+  background: var(--n-action);
+  color: var(--n-on-action);
   border-radius: 8px;
   font-size: 15px;
   font-weight: 650;
@@ -61,13 +61,12 @@ html .premium-site:not(.page-home) .site-header + main {
 }
 .opening .n-jump:hover {
   transform: translateY(-3px);
-  background: #dbfa99;
+  background: var(--n-hover);
 }
 .opening:is(.about-cover, .partner-cover) {
   --n-ink: white;
-  --n-text: #eff9f5;
-  --n-green: #c6f06b;
-  background: #072c28;
+  --n-text: #f7f6eb;
+  background: var(--brand-night);
   color: white;
 }
 .about-cover {
@@ -93,9 +92,9 @@ html .premium-site:not(.page-home) .site-header + main {
   z-index: -1;
   background: linear-gradient(
     90deg,
-    #032623fa 0%,
-    #032623be 35%,
-    #03262314 78%
+    #0c210efa 0%,
+    #0c210ebe 35%,
+    #0c210e14 78%
   );
   animation: none;
 }
@@ -112,7 +111,7 @@ html .premium-site:not(.page-home) .site-header + main {
 }
 .projects-cover {
   padding-block: clamp(52px, 6vw, 92px);
-  background: linear-gradient(120deg, var(--n-pale), var(--n-mint));
+  background: linear-gradient(120deg, var(--n-pale), var(--n-wash));
 }
 .projects-cover .n-wrap,
 .team-cover .n-wrap,
@@ -163,7 +162,7 @@ html .premium-site:not(.page-home) .site-header + main {
 }
 .project-panels a:after {
   content: "";
-  background: linear-gradient(transparent 54%, #042923ed);
+  background: linear-gradient(transparent 54%, #0c210eed);
   z-index: -1;
 }
 .project-panels span {
@@ -174,9 +173,8 @@ html .premium-site:not(.page-home) .site-header + main {
   font-size: clamp(14px, 1.23vw, 18px);
 }
 .premium-site main .gallery-cover {
-  background: #082e2b;
-  --n-text: #dcefe9;
-  --n-green: #c6f06b;
+  background: #163718;
+  --n-text: #e5eed8;
   --n-ink: white;
   padding-block: clamp(50px, 5.8vw, 88px);
 }
@@ -217,7 +215,7 @@ html .premium-site:not(.page-home) .site-header + main {
   text-align: center;
 }
 .team-cover {
-  background: linear-gradient(var(--n-mint), var(--n-pale));
+  background: linear-gradient(var(--n-wash), var(--n-pale));
   padding: clamp(48px, 6vw, 96px) 0 0;
 }
 .team-cover .n-wrap {
@@ -235,7 +233,7 @@ html .premium-site:not(.page-home) .site-header + main {
   padding: 0;
 }
 .partner-cover {
-  background: linear-gradient(120deg, #082e2b, #0b483e);
+  background: linear-gradient(120deg, #163718, #254c21);
   padding: clamp(42px, 5vw, 80px) 0;
 }
 .partner-cover .n-wrap {
@@ -250,12 +248,12 @@ html .premium-site:not(.page-home) .site-header + main {
   justify-self: center;
 }
 .premium-site main .partner-cover .contact-direct h2 {
-  color: #dcefe9;
+  color: #e5eed8;
   font-weight: 500;
   font-size: 15px;
 }
 .premium-site main .partner-cover .contact-direct a {
-  color: var(--n-green);
+  color: var(--n-link);
   font-size: clamp(20px, 2vw, 29px);
   letter-spacing: -0.035em;
 }
@@ -290,12 +288,12 @@ html .premium-site:not(.page-home) .site-header + main {
   object-fit: cover;
 }
 .premium-site main .report-cover dl {
-  background: #0a3b35;
-  color: #eff9f5;
+  background: var(--brand-forest);
+  color: #f7f6eb;
   gap: 24px;
 }
 .report-cover dt {
-  color: #c6f06b;
+  color: var(--brand-sprout);
 }
 .privacy-cover p {
   margin-top: 15px;
@@ -345,8 +343,8 @@ html .premium-site:not(.page-home) .site-header + main {
   .about-cover:before {
     background: linear-gradient(
       0deg,
-      #032623 5%,
-      #032623da 45%,
+      #0c210e 5%,
+      #0c210eda 45%,
       transparent 92%
     );
   }

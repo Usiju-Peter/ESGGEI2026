@@ -1,21 +1,48 @@
+/* EarthSprings seal. Use deeper tones for small text on ivory. */
 .premium-site {
-  --n-ink: #0b2e2a;
-  --n-text: #435e58;
-  --n-green: #107564;
-  --n-mint: #cdeee3;
-  --n-paper: #fff;
-  --n-pale: #f0f9f6;
-  --n-edge: #dcebe5;
-  --n-lime: #c6f06b;
+  --brand-forest: #1c421d;
+  --brand-leaf: #779f3e;
+  --brand-bronze: #b56f29;
+  --brand-ivory: #faf8f1;
+  --brand-night: #102812;
+  --brand-sprout: #d4e6b8;
+  --brand-gold: #f1c28a;
+  --n-ink: var(--brand-forest);
+  --n-text: #485844;
+  --n-link: #396127;
+  --n-accent: #985317;
+  --n-wash: #e1ebd1;
+  --n-paper: var(--brand-ivory);
+  --n-pale: #eff3e6;
+  --n-action: var(--brand-forest);
+  --n-on-action: var(--brand-ivory);
+  --n-hover: #315b27;
+  --n-card: #fffefb;
 }
 [data-theme="dark"] .premium-site {
-  --n-ink: #f5faf8;
-  --n-text: #c3dbd2;
-  --n-green: #80dcc3;
-  --n-mint: #11453c;
-  --n-paper: #091f1d;
-  --n-pale: #0d302b;
-  --n-edge: #26524b;
+  --n-ink: #f7f6eb;
+  --n-text: #cdd9c4;
+  --n-link: #bada92;
+  --n-accent: var(--brand-gold);
+  --n-wash: #213a20;
+  --n-paper: #101910;
+  --n-pale: #19291a;
+  --n-card: #1e311e;
+}
+[data-theme="dark"] .premium-site,
+.premium-site
+  :is(.forest, .cta-section, .about-cover, .gallery-cover, .partner-cover) {
+  --n-action: var(--brand-sprout);
+  --n-on-action: var(--brand-night);
+  --n-hover: #e7f1d5;
+}
+.premium-site :is(.forest, .about-cover, .gallery-cover, .partner-cover) {
+  --n-accent: var(--brand-gold);
+  --n-link: var(--brand-sprout);
+}
+.premium-site ::selection {
+  background: var(--brand-sprout);
+  color: var(--brand-night);
 }
 .premium-site .site-header {
   background: color-mix(in srgb, var(--n-paper) 94%, transparent);
@@ -37,7 +64,7 @@
 .premium-site
   .desktop-navigation
   > a:is(:hover, [aria-current="page"]):not(.button) {
-  color: var(--n-green);
+  color: var(--n-link);
 }
 .premium-site .header-layout .desktop-navigation > a.button,
 .ngo a.n-btn {
@@ -48,8 +75,8 @@
   padding: 12px 25px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--n-lime);
-  color: #0b2e2a;
+  background: var(--n-action);
+  color: var(--n-on-action);
   font: 650 15px/1.35 var(--display);
   letter-spacing: -0.02em;
   transition:
@@ -99,7 +126,7 @@
 }
 .ngo em {
   font-style: normal;
-  color: var(--n-green);
+  color: var(--n-accent);
 }
 .ngo p {
   font-size: clamp(16px, 1.25vw, 18px);
@@ -123,7 +150,7 @@
 .welcome {
   background: linear-gradient(
     175deg,
-    var(--n-mint),
+    var(--n-wash),
     var(--n-pale) 84%,
     var(--n-paper)
   );
@@ -135,7 +162,7 @@
 }
 .n-label,
 .ngo small {
-  color: var(--n-green);
+  color: var(--n-accent);
   font-size: 12px;
   letter-spacing: 0.095em;
   text-transform: uppercase;
@@ -157,9 +184,9 @@
 .ngo a.n-btn:hover,
 .premium-site .header-layout .desktop-navigation > a.button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px #072c281a;
-  background: #dbfa99;
-  color: #0b2e2a;
+  box-shadow: 0 8px 20px #1028121a;
+  background: var(--n-hover);
+  color: var(--n-on-action);
 }
 .n-support b {
   display: block;
@@ -179,7 +206,7 @@
   object-fit: cover;
   border-radius: 32px;
   animation: breathe 12s ease-in-out infinite alternate;
-  box-shadow: 0 24px 45px #072c2830;
+  box-shadow: 0 24px 45px #10281230;
 }
 @keyframes arrive {
   from {
@@ -219,10 +246,10 @@
 .n-card,
 .n-support a {
   border: 0;
-  box-shadow: 0 8px 35px #072c2810;
+  box-shadow: 0 8px 35px #10281210;
   border-radius: 20px;
   overflow: hidden;
-  background: var(--n-paper);
+  background: var(--n-card);
   transition:
     transform 0.45s,
     box-shadow 0.45s;
@@ -277,18 +304,17 @@
 .n-card b {
   margin-top: auto;
   padding-top: 24px;
-  color: var(--n-green);
+  color: var(--n-link);
   font-size: 15px;
 }
 .ngo :is(.n-card, .n-support a):hover {
   transform: translateY(-6px);
-  box-shadow: 0 15px 32px #062e2417;
+  box-shadow: 0 15px 32px #112b1117;
 }
 .forest {
-  background: #0a3b35;
+  background: var(--brand-forest);
   --n-ink: white;
-  --n-text: #dcebe5;
-  --n-green: #c6f06b;
+  --n-text: #e5eed8;
   color: white;
 }
 .forest ul {
@@ -438,7 +464,7 @@
   }
 }
 .premium-site footer.site-footer {
-  background: #072c28;
+  background: var(--brand-night);
 }
 @media (min-width: 1101px) {
   .premium-site .header-layout .desktop-navigation {
@@ -468,7 +494,7 @@
     scrollbar-width: thin;
     margin-right: calc((100% - 100vw) / 2);
     padding: 0 5vw 14px 0;
-    scrollbar-color: var(--n-green) var(--n-pale);
+    scrollbar-color: var(--n-link) var(--n-pale);
   }
   .causes .n-card {
     flex: 0 0 89%;
@@ -528,7 +554,9 @@ html[data-theme] .premium-site {
   --p-ink: var(--n-ink);
   --p-emerald: var(--n-ink);
   --p-muted: var(--n-text);
-  --p-citrus: var(--n-lime);
+  --p-orange: var(--brand-bronze);
+  --p-focus: var(--n-accent);
+  --p-citrus: var(--brand-sprout);
   --color-primary: var(--n-ink);
   --color-muted: var(--n-text);
   --font-sans: var(--display);
@@ -544,7 +572,7 @@ html[data-theme] .premium-site {
 .premium-site .welcome-photo {
   border-radius: 32px;
   overflow: hidden;
-  box-shadow: 0 20px 45px #072c2820;
+  box-shadow: 0 20px 45px #10281220;
 }
 .premium-site .welcome-photo img {
   border-radius: 0;
@@ -614,7 +642,7 @@ html
   line-height: 1.25;
 }
 .premium-site main .eyebrow {
-  color: var(--n-green);
+  color: var(--n-accent);
   font-size: 12px;
   letter-spacing: 0.095em;
   font-weight: 750;
@@ -623,7 +651,7 @@ html
 html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
   margin-top: 70px;
   padding: 8px 0 0;
-  background: var(--n-mint);
+  background: var(--n-wash);
   color: var(--n-text);
 }
 .premium-site nav[aria-label="Breadcrumb"] ol {
@@ -631,7 +659,7 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
   font-size: 13px;
 }
 .premium-site main .page-intro.brand-intro {
-  background: linear-gradient(var(--n-mint), var(--n-pale));
+  background: linear-gradient(var(--n-wash), var(--n-pale));
   padding: clamp(24px, 3vw, 44px) 0 clamp(38px, 5vw, 78px);
   text-align: center;
 }
@@ -640,7 +668,7 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
   animation: arrive 0.85s var(--ease) backwards;
 }
 .premium-site .brand-intro .intro-layout .eyebrow {
-  color: var(--n-green);
+  color: var(--n-accent);
   max-width: none;
   margin: 0 0 14px;
 }
@@ -671,7 +699,7 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
     .article-share a,
     .contact-direct a
   ) {
-  color: var(--n-green);
+  color: var(--n-link);
   font-weight: 650;
   border: 0;
 }
@@ -751,10 +779,10 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
     .policy-page .reading-width,
     .bio-dialog
   ) {
-  background: var(--n-paper);
+  background: var(--n-card);
   border: 0;
   border-radius: 20px;
-  box-shadow: 0 8px 35px #072c2810;
+  box-shadow: 0 8px 35px #10281210;
   color: var(--n-ink);
 }
 .premium-site
@@ -787,14 +815,14 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
   display: block;
 }
 .premium-site main :is(.cta-section, .statement-section) {
-  background: #0a3b35;
+  background: var(--brand-forest);
   color: white;
 }
 .premium-site main :is(.cta-section, .statement-section) h2 {
   color: white;
 }
 .premium-site main :is(.cta-section, .statement-section) p {
-  color: #dcebe5;
+  color: #e5eed8;
 }
 .premium-site main .cta-layout {
   display: flex;
@@ -815,8 +843,8 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
     .project-feature .button-text,
     .gallery-feature .button-text
   ) {
-  background: var(--n-lime);
-  color: #0b2e2a;
+  background: var(--n-action);
+  color: var(--n-on-action);
   border: 0;
   border-radius: 8px;
   padding: 12px 24px;
@@ -835,12 +863,12 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
     .project-feature .button-text,
     .gallery-feature .button-text
   ):hover {
-  background: #dbfa99;
-  color: #0b2e2a;
+  background: var(--n-hover);
+  color: var(--n-on-action);
   transform: translateY(-3px);
 }
 .premium-site main :is(.editorial-article, .policy-page) {
-  background: linear-gradient(var(--n-mint), var(--n-paper) 480px);
+  background: linear-gradient(var(--n-wash), var(--n-paper) 480px);
 }
 .premium-site main .editorial-article .page-title {
   font-size: clamp(34px, 4.6vw, 64px);
@@ -872,7 +900,7 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
   padding: 0;
 }
 .premium-site main .faq-list details[open] summary {
-  color: var(--n-green);
+  color: var(--n-link);
 }
 .premium-site main .form-field :is(input, textarea) {
   background: var(--n-pale);
@@ -920,12 +948,12 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
   border-radius: 8px;
 }
 .premium-site main .button-secondary:hover {
-  background: var(--n-mint);
+  background: var(--n-wash);
   color: var(--n-ink);
 }
 .premium-site #main-content .project-feature-copy .button-text,
 .premium-site #main-content .gallery-feature a.button-text {
-  color: #0b2e2a;
+  color: var(--n-on-action);
 }
 .premium-site main .article-share {
   flex-wrap: wrap;
@@ -938,5 +966,45 @@ html .premium-site:not(.page-home) .site-header + nav[aria-label="Breadcrumb"] {
   cursor: pointer;
 }
 .premium-site main .faq-list summary:hover {
-  color: var(--n-green);
+  color: var(--n-link);
+}
+
+/* Keep controls and navigation on the same palette as the content. */
+.premium-site
+  .header-layout
+  .desktop-navigation
+  > a[aria-current="page"]:not(.button),
+.premium-site .mobile-navigation a[aria-current="page"] {
+  color: var(--n-accent);
+}
+.ngo a.n-btn.outline-btn:hover {
+  color: var(--n-ink);
+  background: var(--n-wash);
+}
+.premium-site
+  :is(
+    .forest,
+    .cta-section,
+    .gallery-cover,
+    .about-cover,
+    .partner-cover,
+    .site-footer
+  ) {
+  --p-focus: var(--brand-gold);
+}
+.premium-site .site-footer,
+.premium-site .forest {
+  --n-ink: var(--brand-ivory);
+}
+html[data-theme] .premium-site footer.site-footer {
+  background: var(--brand-night);
+}
+html[data-theme] .premium-site .site-header {
+  background: var(--n-paper);
+}
+html[data-theme] .premium-site .form-field :is(input, textarea):focus {
+  border-color: var(--brand-leaf);
+}
+html[data-theme] .premium-site .theme-switch:hover {
+  color: var(--n-accent);
 }
