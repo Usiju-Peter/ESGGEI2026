@@ -6,10 +6,12 @@ export default function Privacy() {
   return (
     <article className="section section-white policy-page">
       <div className="site-container reading-width reading-copy space-y-5">
-        <h1 className="page-title">Website privacy notice</h1>
-        <p>
-          Updated <time dateTime="2026-11-12">12 November 2026</time>.
-        </p>
+        <header className="opening privacy-cover">
+          <h1 className="page-title">Website privacy notice</h1>
+          <p>
+            Updated <time dateTime="2026-11-12">12 November 2026</time>.
+          </p>
+        </header>
         <p>
           This notice describes the contact form and optional analytics on the
           EarthSprings Global Grace Empowerment Initiative (ESGGEI) website.

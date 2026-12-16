@@ -1,4 +1,3 @@
-import PageHero from "../components/PageHero";
 import TeamGrid from "../components/TeamGrid";
 import { ActionLink, CallToAction, SectionHeading } from "../components/UI";
 import { useSEO } from "../lib/seo";
@@ -6,11 +5,26 @@ export default function About() {
   useSEO("/about");
   return (
     <>
-      <PageHero
-        badge="01 / Who we are"
-        title="About Us"
-        subtitle="We work with communities on education, sustainable livelihoods, literacy, advocacy and social support."
-      />
+      <header className="opening about-cover">
+        <img
+          src="/images/editorial/learning.webp"
+          fetchPriority="high"
+          alt="Students working at their desks in a classroom"
+        />
+        <div className="n-wrap">
+          <p className="eyebrow">About ESGGEI</p>
+          <h1>
+            It starts with <em>listening.</em>
+          </h1>
+          <p>
+            We work with communities on education, sustainable livelihoods,
+            literacy, advocacy and social support.
+          </p>
+          <a className="n-jump" href="#identity">
+            Our story
+          </a>
+        </div>
+      </header>
       <div className="site-container">
         <nav className="section-nav" aria-label="On this page">
           {[
@@ -57,15 +71,7 @@ export default function About() {
           </div>
         </div>
       </section>
-      <figure className="site-container about-documentary">
-        <img
-          src="/images/editorial/learning.webp"
-          width="1280"
-          height="853"
-          alt="Students working at their desks in a classroom"
-          loading="lazy"
-        />
-      </figure>
+
       <section id="how-we-work" className="section about-approach">
         <div className="site-container">
           <SectionHeading

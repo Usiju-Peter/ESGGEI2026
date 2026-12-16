@@ -7,7 +7,9 @@ import { brandName } from "../lib/siteMetadata";
 export default function NotFound() {
   useEffect(() => {
     document.title = `Page not found | ${brandName}`;
-    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    let robots = document.head.querySelector<HTMLMetaElement>(
+      'meta[name="robots"]',
+    );
     if (!robots) {
       robots = document.createElement("meta");
       robots.name = "robots";

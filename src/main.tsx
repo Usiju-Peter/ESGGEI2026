@@ -18,3 +18,4 @@ if (rootElement.dataset.prerendered === 'true') {
 import './styles/field.css';
 import './styles/themes.css';
 import './styles/ngo.css';
+import './styles/openings.css';

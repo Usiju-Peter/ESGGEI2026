@@ -9,7 +9,7 @@ import SiteMotion from "./components/SiteMotion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AnalyticsConsent from "./components/AnalyticsConsent";
-import Breadcrumbs from "./components/Breadcrumbs";
+
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import "./styles/premium-system.css";
@@ -35,12 +35,10 @@ function ScrollToTop() {
     }
     if (hash) {
       const scrollToSection = () => {
-        document
-          .getElementById(hash.slice(1))
-          ?.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
+        document.getElementById(hash.slice(1))?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
       };
       const animationId = requestAnimationFrame(scrollToSection);
       const timeoutId = setTimeout(scrollToSection, 150);
@@ -80,7 +78,7 @@ export function AppContent() {
       </a>
       <div className="flex flex-col min-h-screen">
         <Navbar />
-        <Breadcrumbs />
+
         <main
           id="main-content"
           tabIndex={-1}
@@ -112,7 +110,6 @@ export function AppContent() {
           </Suspense>
         </main>
         <Footer />
-
       </div>
     </div>
   );

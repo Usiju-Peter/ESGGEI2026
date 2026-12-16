@@ -1,4 +1,3 @@
-import PageHero from "../components/PageHero";
 import {
   ActionLink,
   CallToAction,
@@ -11,12 +10,42 @@ export default function Projects() {
   useSEO("/projects");
   return (
     <>
-      <PageHero
-        badge="02 / Programmes & documented work"
-        title="Our Projects"
-        subtitle="Explore a documented outreach and the programme priorities guiding our work with communities."
-      />
-      <section className="section section-white projects-feature-section">
+      <header className="opening projects-cover">
+        <div className="n-wrap">
+          <div>
+            <p className="eyebrow">Our projects</p>
+            <h1>
+              From classrooms <em>to farmland.</em>
+            </h1>
+            <p>
+              Explore our work with children, women and young farmers, or read
+              about the outreach in Guruku Gbayi.
+            </p>
+            <a className="n-jump" href="#outreach">
+              Featured outreach
+            </a>
+          </div>
+          <nav className="project-panels" aria-label="Programme priorities">
+            {projectsData.map((project, i) => (
+              <a key={project.id} href={"#" + project.id}>
+                <img
+                  src={
+                    "/images/editorial/" +
+                    ["learning", "harvest", "student"][i] +
+                    ".webp"
+                  }
+                  alt=""
+                />
+                <span>{["Education", "Agriculture", "Gender equity"][i]}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <section
+        id="outreach"
+        className="section section-white projects-feature-section"
+      >
         <div className="site-container">
           <ProjectFeature />
         </div>
@@ -29,17 +58,7 @@ export default function Projects() {
               ask about current activities or discuss a partnership.
             </p>
           </SectionHeading>
-          <nav className="section-nav" aria-label="Programme priorities">
-            {projectsData.map((p) => (
-              <a key={p.id} href={`#${p.id}`}>
-                {p.id === "education"
-                  ? "Education"
-                  : p.id === "agriculture"
-                    ? "Agriculture"
-                    : "Gender equity"}
-              </a>
-            ))}
-          </nav>
+
           <div className="programme-entries">
             {projectsData.map((programme, index) => {
               return (

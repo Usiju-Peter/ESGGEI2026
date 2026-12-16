@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { blogPosts, formatPublishedDate, getReadingTime } from "../blogData";
-import PageHero from "../components/PageHero";
+
 import { ActionLink } from "../components/UI";
 import { useSEO } from "../lib/seo";
 export default function Blog() {
@@ -8,12 +8,16 @@ export default function Blog() {
   useSEO("/blog");
   return (
     <>
-      <PageHero
-        badge="04 / The EarthSprings journal"
-        title="Blog"
-        subtitle="Stories and reflections from our work and the communities we serve."
-      />
-      <section className="section section-white">
+      <header className="opening journal-cover-title n-wrap">
+        <p className="eyebrow">ESGGEI blog</p>
+        <h1>
+          The EarthSprings <em>Journal</em>
+        </h1>
+        <p>
+          Stories and reflections from our work and the communities we serve.
+        </p>
+      </header>
+      <section className="section section-white journal-lead">
         <div className="site-container">
           <article className="project-feature journal-feature">
             <Link to={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>

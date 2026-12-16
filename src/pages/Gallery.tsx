@@ -2,7 +2,7 @@ import DocumentaryImage from "../components/DocumentaryImage";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import PageHero from "../components/PageHero";
+
 import { galleryImages } from "../data";
 import { useSEO } from "../lib/seo";
 
@@ -76,13 +76,7 @@ export default function Gallery() {
 
   return (
     <>
-      <PageHero
-        badge="03 / A visual record"
-        title="Gallery"
-        subtitle="Moments from our work, outreach and community."
-      />
-
-      <section className="section section-white gallery-feature">
+      <section className="opening gallery-feature gallery-cover">
         <div className="site-container grid items-center gap-6 md:grid-cols-2 md:gap-10">
           <button
             type="button"
@@ -102,10 +96,14 @@ export default function Gallery() {
             />
           </button>
           <div>
-            <p className="eyebrow">Featured</p>
-            <h2 className="section-title">Recent Outreach</h2>
+            <p className="eyebrow">Field gallery</p>
+            <h1>
+              Guruku Gbayi <em>in pictures.</em>
+            </h1>
+
             <p className="mt-4 text-muted">
-              Guruku Gbayi Community, Karu LGA, Nasarawa State, June 2026
+              Our June 2026 outreach in Karu, Nasarawa State, from registration
+              to health screening and community meetings.
             </p>
             <Link
               className="button button-text mt-3"

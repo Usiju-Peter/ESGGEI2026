@@ -12,28 +12,30 @@ export default function BlogArticle() {
     <article className="section section-white editorial-article journal-article">
       <div className="site-container">
         <div className="reading-width">
-          <p className="eyebrow">{post.category}</p>
-          <h1 className="page-title">{post.title}</h1>
-          <p className="mt-5 text-lg text-muted">{post.excerpt}</p>
-          <p className="mt-4 text-sm text-muted">
-            {getReadingTime(post)} min read, published{" "}
-            <time dateTime={post.publishedDate}>
-              {formatPublishedDate(post.publishedDate)}
-            </time>
-          </p>
-          <figure className="my-8">
-            <img
-              src={post.heroImage}
-              alt={post.heroAlt}
-              width={post.heroWidth}
-              height={post.heroHeight}
-              fetchPriority="high"
-              className="w-full rounded-2xl"
-            />
-            <figcaption className="mt-2 text-sm text-muted">
-              {post.heroAlt}
-            </figcaption>
-          </figure>
+          <header className="opening story-cover">
+            <p className="eyebrow">{post.category}</p>
+            <h1 className="page-title">{post.title}</h1>
+            <p className="mt-5 text-lg text-muted">{post.excerpt}</p>
+            <p className="mt-4 text-sm text-muted">
+              {getReadingTime(post)} min read, published{" "}
+              <time dateTime={post.publishedDate}>
+                {formatPublishedDate(post.publishedDate)}
+              </time>
+            </p>
+            <figure className="my-8">
+              <img
+                src={post.heroImage}
+                alt={post.heroAlt}
+                width={post.heroWidth}
+                height={post.heroHeight}
+                fetchPriority="high"
+                className="w-full rounded-2xl"
+              />
+              <figcaption className="mt-2 text-sm text-muted">
+                {post.heroAlt}
+              </figcaption>
+            </figure>
+          </header>
           <nav className="article-contents" aria-label="In this story">
             <p className="eyebrow">In this story</p>
             {post.content.map((block, index) =>

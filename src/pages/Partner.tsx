@@ -2,8 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import * as React from "react";
 import { useState } from "react";
 
-import PageHero from "../components/PageHero";
-
 import { ActionLink, SectionHeading } from "../components/UI";
 import { SocialIcon, socialLinks } from "../components/Footer";
 
@@ -104,13 +102,17 @@ export default function Partner() {
 
   return (
     <>
-      <PageHero
-        badge="06 / Let’s work together"
-        title="Contact Us"
-        subtitle="Talk to the ESGGEI team about partnerships, volunteering or our community work."
-      />
-      <section className="section section-white contact-main">
-        <div className="site-container contact-layout">
+      <header className="opening partner-cover">
+        <div className="n-wrap">
+          <div>
+            <p className="eyebrow">Contact us</p>
+            <h1>
+              Let’s work <em>together.</em>
+            </h1>
+            <p>
+              Talk to us about partnerships, volunteering or our community work.
+            </p>
+          </div>
           <div className="contact-direct contact-details">
             <div>
               <h2>Email Us</h2>
@@ -121,6 +123,10 @@ export default function Partner() {
               <a href="tel:+2348064676210">0806 467 6210</a>
             </div>
           </div>
+        </div>
+      </header>
+      <section className="section section-white contact-main">
+        <div className="site-container contact-layout">
           <div className="contact-form min-w-0">
             <span id="partnership" aria-hidden="true" />
             <span id="volunteer" aria-hidden="true" />

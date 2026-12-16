@@ -8,22 +8,24 @@ export default function Outreach() {
     <article className="section section-white editorial-article outreach-article">
       <div className="site-container">
         <div className="reading-width">
-          <p className="eyebrow">Community outreach, Nasarawa State</p>
-          <h1 className="page-title">
-            Integrated Agriculture &amp; Medical Outreach in Guruku Gbayi
-          </h1>
-          <dl className="my-6 grid gap-4 sm:grid-cols-2">
-            <div>
-              <dt className="font-semibold">Outreach date</dt>
-              <dd>
-                <time dateTime="2026-06-27">{featuredProject.date}</time>
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Location</dt>
-              <dd>{featuredProject.location}</dd>
-            </div>
-          </dl>
+          <header className="opening report-cover">
+            <p className="eyebrow">Community outreach, Nasarawa State</p>
+            <h1 className="page-title">
+              Integrated Agriculture &amp; Medical Outreach in Guruku Gbayi
+            </h1>
+            <dl className="my-6 grid gap-4 sm:grid-cols-2">
+              <div>
+                <dt className="font-semibold">Outreach date</dt>
+                <dd>
+                  <time dateTime="2026-06-27">{featuredProject.date}</time>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Location</dt>
+                <dd>{featuredProject.location}</dd>
+              </div>
+            </dl>
+          </header>
           <p className="text-lg leading-relaxed">
             EarthSprings Global Grace Empowerment Initiative brought community
             members, volunteers and health workers together in Guruku Gbayi for
