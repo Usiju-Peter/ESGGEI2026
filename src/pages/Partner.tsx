@@ -5,7 +5,7 @@ import { useState } from "react";
 import PageHero from "../components/PageHero";
 import { Mail, Phone, CheckCircle2, Copy, Check } from "lucide-react";
 import { ActionLink, SectionHeading } from "../components/UI";
-import { socialLinks } from "../components/Footer";
+import { SocialIcon, socialLinks } from "../components/Footer";
 
 import { useSEO } from "../lib/seo";
 
@@ -298,14 +298,13 @@ export default function Partner() {
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((link) => (
                 <a
-                  className="button button-secondary"
-                  key={link.href}
+                  className="profile-link" key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {link.name}
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <SocialIcon name={link.name} />
+                  <span className="sr-only">{link.name} (opens in a new tab)</span>
                 </a>
               ))}
             </div>

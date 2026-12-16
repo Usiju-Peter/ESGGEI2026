@@ -1,7 +1,7 @@
 import DocumentaryImage from "../components/DocumentaryImage";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import PageHero from "../components/PageHero";
 import { galleryImages } from "../data";
 import { useSEO } from "../lib/seo";
@@ -175,7 +175,7 @@ export default function Gallery() {
               ref={closeButtonRef}
               type="button"
               onClick={closeLightbox}
-              className="absolute right-0 top-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-terra/70"
+              className="absolute right-0 top-0 z-10 inline-flex h-11 px-3 text-sm font-semibold items-center justify-center rounded-md bg-white/95 text-charcoal shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-terra/70"
               aria-label="Close image viewer"
             >
               <X aria-hidden="true" size={22} />
@@ -183,10 +183,10 @@ export default function Gallery() {
             <button
               type="button"
               onClick={showPrevious}
-              className="absolute left-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-terra/70 md:left-3"
+              className="absolute left-0 z-10 inline-flex h-11 px-3 text-sm font-semibold items-center justify-center rounded-md bg-white/95 text-charcoal shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-terra/70 md:left-3"
               aria-label="Previous image"
             >
-              <ChevronLeft aria-hidden="true" size={25} />
+              Previous
             </button>
             <DocumentaryImage
               src={activeImage.src}
@@ -205,10 +205,10 @@ export default function Gallery() {
             <button
               type="button"
               onClick={showNext}
-              className="absolute right-0 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-charcoal shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-terra/70 md:right-3"
+              className="absolute right-0 z-10 inline-flex h-11 px-3 text-sm font-semibold items-center justify-center rounded-md bg-white/95 text-charcoal shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-terra/70 md:right-3"
               aria-label="Next image"
             >
-              <ChevronRight aria-hidden="true" size={25} />
+              Next
             </button>
           </div>
         </div>

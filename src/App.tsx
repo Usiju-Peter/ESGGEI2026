@@ -4,39 +4,27 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense } from "react";
+import SiteMotion from "./components/SiteMotion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AnalyticsConsent from "./components/AnalyticsConsent";
 import Breadcrumbs from "./components/Breadcrumbs";
 import Home from "./pages/Home";
+import Projects from "./pages/Projects";
 import "./styles/premium-system.css";
 import "./styles/premium-pages.css";
 
 const Outreach = lazy(() => import("./pages/Outreach"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const About = lazy(() => import("./pages/About"));
-const Projects = lazy(() => import("./pages/Projects"));
+
 const Gallery = lazy(() => import("./pages/Gallery"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogArticle = lazy(() => import("./pages/BlogArticle"));
 const Team = lazy(() => import("./pages/Team"));
 const Partner = lazy(() => import("./pages/Partner"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-
-function ReadingTools() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const update = () => setVisible(window.scrollY > 640);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-  return <button className="return-top" hidden={!visible} aria-label="Back to top"
-    onClick={() => { window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); document.querySelector<HTMLElement>(".brand")?.focus({preventScroll:true}); }}>
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12 12 4 20 12M12 4V21"/></svg>
-  </button>;
-}
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -84,6 +72,7 @@ export function AppContent() {
   return (
     <div className={`premium-site page-${pathname.split("/")[1] || "home"}`}>
       <ScrollToTop />
+      <SiteMotion key={pathname} />
       <AnalyticsConsent />
       {/* Skip-to-content link for keyboard accessibility (WCAG AA 2.4.1 compliance) */}
       <a
@@ -126,7 +115,7 @@ export function AppContent() {
           </Suspense>
         </main>
         <Footer />
-        <ReadingTools />
+
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { Link, type LinkProps } from "react-router-dom";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+
 import { featuredProject } from "../data";
 
 export function ActionLink({
@@ -47,7 +47,6 @@ export function CallToAction({
         </div>
         <ActionLink to="/partner" variant="light">
           {label}
-          <ArrowRight aria-hidden="true" size={18} />
         </ActionLink>
       </div>
     </section>
@@ -72,7 +71,6 @@ export function ProjectFeature() {
         <p className="text-sm text-muted">{featuredProject.location}</p>
         <ActionLink to="/projects/guruku-gbayi-outreach" variant="text">
           Read the outreach report
-          <ArrowRight aria-hidden="true" size={18} />
         </ActionLink>
       </div>
     </article>

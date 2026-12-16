@@ -1,10 +1,6 @@
-import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  ArrowUpRight,
 
-} from "lucide-react";
+import { Link } from "react-router-dom";
+
 import { projectsData } from "../data";
 import { blogPosts, formatPublishedDate } from "../blogData";
 import { useSEO } from "../lib/seo";
@@ -25,43 +21,14 @@ function Action({
       to={to}
     >
       {children}
-      <ArrowUpRight size={19} aria-hidden="true" />
     </Link>
   );
 }
 export default function Home() {
   useSEO("/");
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      !("IntersectionObserver" in window)
-    )
-      return;
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.animate(
-              [
-                { opacity: 0.35, transform: "translateY(16px)" },
-                { opacity: 1, transform: "none" },
-              ],
-              { duration: 480, easing: "cubic-bezier(.2,.7,.2,1)" },
-            );
-            observer.unobserve(entry.target);
-          }
-        }),
-      { threshold: 0.12 },
-    );
-    root.current
-      ?.querySelectorAll("[data-reveal]")
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
   const post = blogPosts[0];
   return (
-    <div className="premium-home" ref={root}>
+    <div className="premium-home">
       <section className="p-hero p-wrap">
         <div className="p-hero-copy">
           <h1>
@@ -114,7 +81,7 @@ export default function Home() {
             and inclusion are connected, our support is connected too.
           </p>
           <Link className="p-link" to="/about">
-            Meet EarthSprings <ArrowRight size={19} aria-hidden="true" />
+            Meet EarthSprings
           </Link>
         </div>
         <figure>
@@ -147,9 +114,7 @@ export default function Home() {
                     <h3>{p.title}</h3>
                     <p>{p.shortDescription}</p>
                   </div>
-                  <span className="programme-arrow">
-                    <ArrowUpRight size={26} aria-hidden="true" />
-                  </span>
+                  <span className="programme-more">Explore programme</span>
                 </Link>
               );
             })}
@@ -183,7 +148,6 @@ export default function Home() {
           </Action>
           <Link className="p-link" to="/gallery">
             See the moments behind the work{" "}
-            <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -203,7 +167,7 @@ export default function Home() {
             potential.
           </p>
           <Link className="p-link" to="/about#vision-mission">
-            Our mission and vision <ArrowRight size={20} aria-hidden="true" />
+            Our mission and vision
           </Link>
         </div>
       </section>
@@ -216,7 +180,7 @@ export default function Home() {
             behind <em>the work.</em>
           </h2>
           <Link className="p-link" to="/blog">
-            Explore our journal <ArrowRight size={20} aria-hidden="true" />
+            Explore our journal
           </Link>
         </div>
         <article>
@@ -244,7 +208,7 @@ export default function Home() {
           </h3>
           <p>{post.excerpt}</p>
           <Link className="p-link" to={`/blog/${post.slug}`}>
-            Read the story <ArrowRight size={18} aria-hidden="true" />
+            Read the story
           </Link>
         </article>
       </section>
@@ -279,7 +243,6 @@ export default function Home() {
                   <strong>{title}</strong>
                   <small>{text}</small>
                 </span>
-                <ArrowUpRight aria-hidden="true" />
               </Link>
             ))}
           </div>

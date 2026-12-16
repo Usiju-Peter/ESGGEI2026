@@ -9,6 +9,19 @@ export const socialLinks = [
   },
   { name: "X (Twitter)", href: "https://x.com/esggei" },
 ];
+export function SocialIcon({ name }: {name: string}) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+    {name === "Instagram" ? <>
+      <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" strokeWidth="2" fill="none" />
+      <circle cx="12" cy="12" r="4.6" stroke="currentColor" strokeWidth="2" fill="none" />
+      <circle cx="18" cy="6" r="1.25" />
+    </> : name === "LinkedIn" ? <>
+      <circle cx="4" cy="4" r="2.25" />
+      <path d="M2 8h4v14H2zm7 0h4v2c1-1.6 2.5-2.4 4.4-2.4 4 0 5 2.7 5 6V22h-4.2v-7.4c0-2.1-.5-3.3-2.4-3.3S13 13 13 15v7H9z"/>
+    </> : <path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-7-6.1 7H1.6l7.8-8.9L1 2h7l4.9 6.5zM17 20h2L7 4H5z"/>}
+  </svg>;
+}
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -34,8 +47,8 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {link.name}
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <SocialIcon name={link.name} />
+                  <span className="sr-only">{link.name} (opens in a new tab)</span>
                 </a>
               ))}
             </div>
@@ -67,7 +80,7 @@ export default function Footer() {
             </address>
           </div>
         </div>
-        <div className="earth-wordmark" aria-hidden="true">EarthSprings</div>
+
         <div className="footer-bottom">
           <p>
             © {new Date().getFullYear()} EarthSprings Global Grace Empowerment
