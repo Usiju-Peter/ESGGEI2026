@@ -36,6 +36,8 @@ const support = [
   },
 ];
 
+const HERO_SIZES = "(max-width: 900px) 92vw, 560px";
+
 function Photo({ name }: { name: string }) {
   return (
     <span className="ngo-photo">
@@ -64,6 +66,14 @@ export default function Home() {
   ];
   return (
     <div className="ngo">
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        imageSrcSet="/images/editorial/smiles-480.avif 480w, /images/editorial/smiles-800.avif 800w, /images/editorial/smiles-1200.avif 1200w"
+        imageSizes={HERO_SIZES}
+        fetchPriority="high"
+      />
       <section className="welcome">
         <div className="n-wrap n-split">
           <div className="welcome-text">
@@ -91,11 +101,26 @@ export default function Home() {
             </div>
           </div>
           <figure className="welcome-photo">
-            <img
-              src="/images/editorial/smiles.webp"
-              alt="Smiling children reaching towards the camera"
-              fetchPriority="high"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/images/editorial/smiles-480.avif 480w, /images/editorial/smiles-800.avif 800w, /images/editorial/smiles-1200.avif 1200w"
+                sizes={HERO_SIZES}
+              />
+              <source
+                type="image/webp"
+                srcSet="/images/editorial/smiles-480.webp 480w, /images/editorial/smiles-800.webp 800w, /images/editorial/smiles-1200.webp 1200w"
+                sizes={HERO_SIZES}
+              />
+              <img
+                src="/images/editorial/smiles-800.webp"
+                width="1200"
+                height="800"
+                alt="Smiling children reaching towards the camera"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </figure>
         </div>
       </section>
