@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { reducedMotion } from "../lib/motion";
 
 const targets = [
   "[data-reveal]", ".p-involve-links > a", ".programme-detail",
@@ -12,11 +13,12 @@ const targets = [
 export default function SiteMotion() {
   useEffect(() => {
     const desktop = matchMedia("(hover:hover) and (pointer:fine)");
+    const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let scroll: Lenis | undefined;
     function configure() {
       scroll?.destroy();
       scroll = undefined;
-      if (desktop.matches) {
+      if (desktop.matches && !lessMotion.matches) {
         scroll = new Lenis({
           autoRaf: true, lerp: .112, wheelMultiplier: 1.04,
           smoothWheel: true, syncTouch: false, anchors: false,
@@ -27,6 +29,7 @@ export default function SiteMotion() {
     }
     configure();
     desktop.addEventListener("change", configure);
+    lessMotion.addEventListener("change", configure);
 
     const seen = new WeakSet<Element>();
     const observer = new IntersectionObserver(entries => {
@@ -34,6 +37,7 @@ export default function SiteMotion() {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
+        if (reducedMotion()) continue;
         const stagger = Math.min(index++, 3) * 95;
         const distance = target.matches(".p-section-heading,.principle-row,.section-heading") ? 30
           : target.matches("figure,.p-about>div,.p-journal") ? 50 : 40;
@@ -69,6 +73,7 @@ export default function SiteMotion() {
       observer.disconnect();
       scroll?.destroy();
       desktop.removeEventListener("change", configure);
+      lessMotion.removeEventListener("change", configure);
     };
   }, []);
   return null;
