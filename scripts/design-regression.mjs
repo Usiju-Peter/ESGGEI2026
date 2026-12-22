@@ -75,6 +75,20 @@ try {
           metric.introHeight <= 360,
           `${route} introduction is too tall at ${width}`,
         );
+      if (route === "/") {
+        const gap = await page.evaluate(() => {
+          const card = document.querySelector(".welcome-photo");
+          const photo = card.querySelector("img");
+          return {
+            width: Math.abs(card.clientWidth - photo.offsetWidth),
+            height: Math.abs(card.clientHeight - photo.offsetHeight),
+          };
+        });
+        assert.ok(
+          gap.width <= 1 && gap.height <= 1,
+          `Home photo must fill its card at ${width}px (${JSON.stringify(gap)})`,
+        );
+      }
       if (width === 390) {
         assert.ok(
           metric.footerHeight < 850,
