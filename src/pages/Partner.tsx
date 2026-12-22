@@ -1,3 +1,4 @@
+import { scrollBehavior } from "../lib/motion";
 import { Link, useLocation } from "react-router-dom";
 import * as React from "react";
 import { useState } from "react";
@@ -33,7 +34,7 @@ export default function Partner() {
     if (hash)
       document
         .getElementById(hash.slice(1))
-        ?.scrollIntoView({ behavior: "smooth" });
+        ?.scrollIntoView({ behavior: scrollBehavior() });
   }, [hash]);
   const [formStatus, setFormStatus] = useState<
     "idle" | "submitting" | "success" | "error"

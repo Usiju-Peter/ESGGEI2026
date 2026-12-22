@@ -12,6 +12,7 @@ import AnalyticsConsent from "./components/AnalyticsConsent";
 
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
+import { scrollBehavior } from "./lib/motion";
 import "./styles/premium-system.css";
 import "./styles/premium-pages.css";
 
@@ -36,7 +37,7 @@ function ScrollToTop() {
     if (hash) {
       const scrollToSection = () => {
         document.getElementById(hash.slice(1))?.scrollIntoView({
-          behavior: "smooth",
+          behavior: scrollBehavior(),
           block: "start",
         });
       };

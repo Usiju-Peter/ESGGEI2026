@@ -34,3 +34,17 @@
     outline-offset: 4px !important;
   }
 }
+
+/* Visitors who ask their device for less motion get a still page. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  /* The scroll progress line would sit permanently full without its animation. */
+  .site-header::after {
+    display: none !important;
+  }
+}

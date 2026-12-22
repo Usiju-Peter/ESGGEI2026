@@ -1,3 +1,4 @@
+import { reducedMotion } from "../lib/motion";
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
@@ -15,7 +16,7 @@ export default function ThemeSwitch() {
       setDark(next === "dark");
       try { localStorage.setItem("esggei.theme", next); } catch {}
     };
-    if (document.startViewTransition) {
+    if (document.startViewTransition && !reducedMotion()) {
       document.startViewTransition(apply);
     } else {
       root.classList.add("switching-theme");

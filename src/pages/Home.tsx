@@ -135,7 +135,7 @@ export default function Home() {
               Progress begins <em>with people.</em>
             </h2>
             <p>
-              EarthSprings Global Grace Empowerment Initiative works with
+              EarthSprings Global Grace Empowerment Initiative (ESGGEI) works with
               communities in Nigeria to connect education, sustainable
               agriculture and social support.
             </p>

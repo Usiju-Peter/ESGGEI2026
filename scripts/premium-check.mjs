@@ -102,11 +102,15 @@ try {
     reducedMotion: "no-preference",
   });
   await motionPage.goto("http://127.0.0.1:4183/", { waitUntil: "networkidle" });
-  await motionPage.locator(".p-about").scrollIntoViewIfNeeded();
-  await motionPage.waitForTimeout(600);
+  assert.ok(
+    await motionPage.evaluate(() => document.getAnimations().length > 0),
+    "Animations must still play without the reduced motion setting",
+  );
+  const reveal = motionPage.locator("main .tint [data-reveal]").first();
+  await reveal.scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(1200);
   assert.equal(
-    await motionPage
-      .locator(".p-about")
+    await reveal
       .evaluate((el) => getComputedStyle(el).opacity),
     "1",
   );
@@ -115,12 +119,12 @@ try {
     .focus();
   assert.notEqual(
     await motionPage
-      .locator(".p-action")
+      .locator(".welcome .outline-btn")
       .first()
       .evaluate((el) => getComputedStyle(el).outlineStyle),
     "none",
   );
-  for (const selector of [".p-belief .p-link", "footer a"]) {
+  for (const selector of ["main .forest .n-btn", "footer a"]) {
     const link = motionPage.locator(selector).first();
     await link.focus();
     const ratio = await link.evaluate((el) => {
