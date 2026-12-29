@@ -30,10 +30,18 @@ export default function Navbar() {
       <div className="site-container header-layout">
         <Link to="/" className="brand" aria-label="ESGGEI home">
           <img
-            src="/images/logo-small.webp"
+            className="logo-on-light"
+            src="/images/logo-mark.webp"
             alt="ESGGEI logo"
-            width="70"
-            height="43"
+            width="44"
+            height="44"
+          />
+          <img
+            className="logo-on-dark"
+            src="/images/logo-mark-light.webp"
+            alt=""
+            width="44"
+            height="44"
           />
           <span>ESGGEI</span>
         </Link>

@@ -80,7 +80,9 @@ html[data-theme="dark"]{color-scheme:dark;background:#0e1712}
 [data-theme="dark"] .premium-site :is(.p-belief,.statement-section,.cta-section){background:var(--rings),linear-gradient(125deg,#1e3c29,#253e2b);color:#f7f6eb}
 [data-theme="dark"] .premium-site .site-footer{background:#09110c}
 [data-theme="dark"] .premium-site :is(.site-header .header-layout,.nav-sub a,.mobile-navigation){background:#18281ff2;border-color:#deefd72b;box-shadow:0 10px 28px #0004}
-[data-theme="dark"] .premium-site :is(.brand img,.footer-brand img){background:#f6f6e8;clip-path:circle(48%);object-fit:contain}
+/* The logo is always transparent: dark surfaces use the version with pale outer pieces. */
+.premium-site .brand .logo-on-dark,[data-theme="dark"] .premium-site .brand .logo-on-light{display:none}
+[data-theme="dark"] .premium-site .brand .logo-on-dark{display:block}
 [data-theme="dark"] .premium-site :is(.nav-cluster a,.mobile-menu-button,.faq-list summary,.contact-direct a,.contact-direct h2,.article-contents a,.section-nav a,.article-share a,.p-hero .p-action-secondary,.button-text,.button-secondary,.profile-link,.close-button){color:#eaf2df}
 [data-theme="dark"] .premium-site :is(.nav-cluster a[aria-current],.nav-cluster a:hover,.theme-switch,.brand-intro .eyebrow,.programme-meta svg,.p-link:hover,.button-text:hover,.p-programme:hover .programme-more,.section-nav a:hover,.article-contents a:hover){color:#f4c386}
 [data-theme="dark"] .premium-site :is(.desktop-navigation>.button,.button-primary,.cta-section .button-light,.p-action:not(.p-action-secondary)){color:#142319;background:#c6df9e;border-color:transparent}
@@ -207,3 +209,6 @@ html[data-theme="dark"]{color-scheme:dark;background:#0e1712}
 @media(max-width:359px){.premium-site .footer-navigation{grid-template-columns:1fr}}
 .premium-site .p-programme:nth-child(2) .programme-art,
 .premium-site #agriculture .programme-art{object-position:50% 60%}
+
+.premium-site .header-layout .brand,.premium-site .footer-brand .brand{gap:10px}
+.premium-site .brand img{width:44px;height:44px}

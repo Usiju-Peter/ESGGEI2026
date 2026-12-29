@@ -72,7 +72,7 @@ function validate(metadata, route) {
   assert.equal(organization[0]['@id'], origin + '/#organization');
   assert.equal(website[0]['@id'], origin + '/#website');
   assert.deepEqual(organization[0].sameAs, socials);
-  assert.equal(organization[0].logo, origin + '/images/logo.png');
+  assert.equal(organization[0].logo, origin + '/images/esggei-logo.png');
   assert.ok(graph.some(node => node['@id'] === origin + route + '#webpage'));
 }
 
