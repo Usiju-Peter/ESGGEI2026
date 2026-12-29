@@ -30,10 +30,10 @@ export default function Footer() {
           <div className="footer-brand">
             <Link to="/" className="brand" aria-label="ESGGEI home">
               <img
-                src="/images/logo-small.webp"
+                src="/images/logo-mark-light.webp"
                 alt="ESGGEI logo"
-                width="70"
-                height="43"
+                width="44"
+                height="44"
                 loading="lazy"
               />
               <span>ESGGEI</span>
